@@ -495,8 +495,8 @@ const MAILS = [
   {
     id: 'm12', name: '武田直弥', email: 'takeda@yelljapan.co.jp', avatarLetter: '武田',
     subject: '預り在庫報告および発注書送付の件',
-    snippet: '株式会社アークラボ 中桐様 いつもお世話になっております。 エールジャパン株式会社の武田です。 請求書をお送りいただき、ありがとうございます。 ご請求金額918,720円（税込）、お支払期限12月20日にて承知いたしました。...',
-    date: '11月20日', unread: false, starred: false,
+    snippet: 'エールジャパン株式会社 武田様 いつもお世話になっております。 株式会社アークラボの中桐です。 前回のご請求以降にいただいたご注文分（PO-20261124-21、PO-20261201-22、PO-20261208-23、PO-20261215-24）の請求書をお送りいたします。...',
+    date: '12月17日', unread: false, starred: false,
     thread: [
       {
         from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com',
@@ -849,6 +849,66 @@ const MAILS = [
         from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com', date: '11月20日', datetime: '2026年11月20日(金) 午前10:41',
         subject: 'Re: 預り在庫報告および発注書送付の件',
         body: '株式会社アークラボ<br>中桐様<br><br>いつもお世話になっております。<br>エールジャパン株式会社の武田です。<br><br>請求書をお送りいただき、ありがとうございます。<br>ご請求金額918,720円（税込）、お支払期限12月20日にて承知いたしました。<br>期日までにお支払いの手続きをいたします。<br><br>引き続きどうぞよろしくお願いいたします。<br><br>エールジャパン株式会社<br>武田　直弥',
+      },
+      {
+        from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com', date: '11月24日', datetime: '2026年11月24日(火) 午前10:16',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: '株式会社アークラボ<br>中桐様<br><br>いつもお世話になっております。<br>エールジャパン株式会社の武田です。<br><br>追加で下記のとおり発注いたしますので、発注書をお送りいたします。<br><br>・NMNセフィロト30000　55個<br>・NMNセフィロト15000　55個<br>ご発注金額：423,500円（税込）<br><br>納品スケジュールにつきましては、これまでのご注文分とあわせてご相談させていただければ幸いです。<br>どうぞよろしくお願いいたします。<br><br>エールジャパン株式会社<br>武田　直弥',
+        attachments: [
+          { name: '発注書_PO-20261124-21.pdf', meta: '発注書 ¥423,500', url: './attachments/nakagiri/発注書_PO-20261124-21.pdf' },
+        ],
+      },
+      {
+        from: '中桐由美子', fromEmail: 'yumiyumi3019@gmail.com', to: '武田直弥', toEmail: 'takeda@yelljapan.co.jp', date: '11月24日', datetime: '2026年11月24日(火) 11:03',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: 'エールジャパン株式会社<br>武田様<br><br>いつもお世話になっております。<br>株式会社アークラボの中桐です。<br><br>追加のご注文をいただき、誠にありがとうございます。<br>発注書（PO-20261124-21）を拝受し、内容を確認いたしました。<br><br>・NMNセフィロト30000　55個<br>・NMNセフィロト15000　55個<br>ご発注金額：423,500円（税込）<br><br>引き続きよろしくお願いいたします。<br><br>株式会社アークラボ<br>中桐由美子',
+      },
+      {
+        from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com', date: '12月1日', datetime: '2026年12月1日(火) 午前9:58',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: '株式会社アークラボ<br>中桐様<br><br>いつもお世話になっております。<br>エールジャパン株式会社の武田です。<br><br>下記のとおり発注いたしますので、発注書をお送りいたします。<br><br>・NMNセフィロト7500　58個<br>ご発注金額：114,840円（税込）<br><br>どうぞよろしくお願いいたします。<br><br>エールジャパン株式会社<br>武田　直弥',
+        attachments: [
+          { name: '発注書_PO-20261201-22.pdf', meta: '発注書 ¥114,840', url: './attachments/nakagiri/発注書_PO-20261201-22.pdf' },
+        ],
+      },
+      {
+        from: '中桐由美子', fromEmail: 'yumiyumi3019@gmail.com', to: '武田直弥', toEmail: 'takeda@yelljapan.co.jp', date: '12月1日', datetime: '2026年12月1日(火) 10:47',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: 'エールジャパン株式会社<br>武田様<br><br>いつもお世話になっております。<br>株式会社アークラボの中桐です。<br><br>ご注文いただき、誠にありがとうございます。<br>発注書（PO-20261201-22）を拝受し、内容を確認いたしました。<br><br>・NMNセフィロト7500　58個<br>ご発注金額：114,840円（税込）<br><br>引き続きよろしくお願いいたします。<br><br>株式会社アークラボ<br>中桐由美子',
+      },
+      {
+        from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com', date: '12月8日', datetime: '2026年12月8日(火) 午前10:31',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: '株式会社アークラボ<br>中桐様<br><br>いつもお世話になっております。<br>エールジャパン株式会社の武田です。<br><br>追加で下記のとおり発注いたしますので、発注書をお送りいたします。<br><br>・NMNセフィロト30000　46個<br>・NMNセフィロト15000　42個<br>ご発注金額：343,200円（税込）<br><br>どうぞよろしくお願いいたします。<br><br>エールジャパン株式会社<br>武田　直弥',
+        attachments: [
+          { name: '発注書_PO-20261208-23.pdf', meta: '発注書 ¥343,200', url: './attachments/nakagiri/発注書_PO-20261208-23.pdf' },
+        ],
+      },
+      {
+        from: '中桐由美子', fromEmail: 'yumiyumi3019@gmail.com', to: '武田直弥', toEmail: 'takeda@yelljapan.co.jp', date: '12月8日', datetime: '2026年12月8日(火) 11:19',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: 'エールジャパン株式会社<br>武田様<br><br>いつもお世話になっております。<br>株式会社アークラボの中桐です。<br><br>追加のご注文をいただき、誠にありがとうございます。<br>発注書（PO-20261208-23）を拝受し、内容を確認いたしました。<br><br>・NMNセフィロト30000　46個<br>・NMNセフィロト15000　42個<br>ご発注金額：343,200円（税込）<br><br>引き続きよろしくお願いいたします。<br><br>株式会社アークラボ<br>中桐由美子',
+      },
+      {
+        from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com', date: '12月15日', datetime: '2026年12月15日(火) 午前10:07',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: '株式会社アークラボ<br>中桐様<br><br>いつもお世話になっております。<br>エールジャパン株式会社の武田です。<br><br>追加で下記のとおり発注いたしますので、発注書をお送りいたします。<br><br>・NMNセフィロト7500　59個<br>ご発注金額：116,820円（税込）<br><br>どうぞよろしくお願いいたします。<br><br>エールジャパン株式会社<br>武田　直弥',
+        attachments: [
+          { name: '発注書_PO-20261215-24.pdf', meta: '発注書 ¥116,820', url: './attachments/nakagiri/発注書_PO-20261215-24.pdf' },
+        ],
+      },
+      {
+        from: '中桐由美子', fromEmail: 'yumiyumi3019@gmail.com', to: '武田直弥', toEmail: 'takeda@yelljapan.co.jp', date: '12月15日', datetime: '2026年12月15日(火) 10:54',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: 'エールジャパン株式会社<br>武田様<br><br>いつもお世話になっております。<br>株式会社アークラボの中桐です。<br><br>追加のご注文をいただき、誠にありがとうございます。<br>発注書（PO-20261215-24）を拝受し、内容を確認いたしました。<br><br>・NMNセフィロト7500　59個<br>ご発注金額：116,820円（税込）<br><br>引き続きよろしくお願いいたします。<br><br>株式会社アークラボ<br>中桐由美子',
+      },
+      {
+        from: '中桐由美子', fromEmail: 'yumiyumi3019@gmail.com', to: '武田直弥', toEmail: 'takeda@yelljapan.co.jp', date: '12月17日', datetime: '2026年12月17日(木) 17:12',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: 'エールジャパン株式会社<br>武田様<br><br>いつもお世話になっております。<br>株式会社アークラボの中桐です。<br><br>前回のご請求以降にいただいたご注文分（PO-20261124-21、PO-20261201-22、PO-20261208-23、PO-20261215-24）の請求書をお送りいたします。<br><br>ご請求金額：998,360円（税込）<br>お支払期限：2027年1月20日<br><br>お振込先は請求書に記載しております。<br>お手数ですが、ご確認のほどよろしくお願いいたします。<br><br>株式会社アークラボ<br>中桐由美子',
+        attachments: [
+          { name: '請求書_エールジャパン_20261217.pdf', meta: '請求書 ¥998,360', url: './attachments/nakagiri/請求書_エールジャパン_20261217.pdf' },
+        ],
       },
     ],
   },
