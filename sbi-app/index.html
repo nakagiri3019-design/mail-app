@@ -453,7 +453,7 @@
 </style>
 <style>
   /* デモ表示（操作は妨げない）
-     入出金明細＝下の「任意の期間を…」の注意書きの上（.demo-note。銀行名が架空の版に限る）。ホーム＝「デビット」の下（スクロールに追従しない）。
+     入出金明細＝下の「残高照会」の上（.demo-note。銀行名が架空の版に限る）。ホーム＝「デビット」の下（スクロールに追従しない）。
      認証・PIN画面は最下部に固定 */
   .demo-mark { background:#5b5f66; color:#fff; text-align:center; font:normal 11px/20px sans-serif; z-index:2147483647; pointer-events:none; }
   #screen-home .demo-note { margin:14px 20px 0; }
@@ -871,7 +871,6 @@
 
     <!-- footer note -->
     <div class="m-note">
-      <div class="demo-note">デモ画面・架空のデータです（実在の口座ではありません）</div>
       <p>任意の期間を表示する場合や、CSV・PDFをダウンロードする場合は「絞り込み」＞「期間」＞「期間指定」にて期間を選択してください。</p>
       <p>当社からの郵送による証明書が必要な場合は、「<a href="#">証明書・依頼書発行</a>」画面より、ご依頼ください。</p>
       <div class="arwlink"><span>›</span> 証明書等の発行方法についてはこちら</div>
@@ -881,6 +880,7 @@
       <div class="arwlink"><span>›</span> インボイス発行依頼</div>
     </div>
     <div class="m-botlinks">
+      <div class="demo-note">デモ画面・架空のデータです（実在の口座ではありません）</div>
       <div class="m-botrow">残高照会 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
       <div class="m-botrow">口座一覧 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
     </div>
