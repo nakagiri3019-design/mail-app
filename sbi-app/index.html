@@ -453,9 +453,8 @@
 </style>
 <style>
   /* デモ表示（操作は妨げない）
-     入出金明細＝下の「残高照会」の上（.demo-note。銀行名が架空の版に限る）。ホーム＝「デビット」の下（スクロールに追従しない）。
+     入出金明細＝下の「残高照会」の上（.demo-note。銀行名が架空の版に限る）。ホーム＝下の口座情報（銀行名など）の上（スクロールに追従しない）。
      認証・PIN画面には出さない */
-  #screen-home .demo-note { margin:14px 20px 0; }
   .demo-note { width:max-content; max-width:100%; margin-bottom:10px; padding:0 9px; border-radius:4px; background:#5b5f66; color:#fff; font:normal 11px/20px sans-serif; }
 </style>
 </head>
@@ -595,7 +594,6 @@
     </div>
   </div>
 
-  <div class="demo-note">デモ画面・架空のデータです（実在の口座ではありません）</div>
   <!-- purpose accounts -->
   <div class="section">
     <h2>目的別口座</h2>
@@ -675,6 +673,7 @@
 
   <!-- account info card -->
   <div class="infowrap">
+    <div class="demo-note">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="infocard">
       <div class="inforow"><span class="k">銀行名</span><span class="v">ヴェルディア銀行</span></div>
       <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v">9999（架空）</span></div>
