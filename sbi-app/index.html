@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>住信SBIネット銀行 Business</title>
+<title>【デモ】架空データの画面サンプル</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
@@ -451,8 +451,16 @@
   .key.empty { visibility:hidden; cursor:default; }
   .key.del { font-size:22px; color:#1f5fc4; }
 </style>
+<style>
+  /* デモ表示：全画面共通で最下部に常時表示（操作は妨げない） */
+  body { padding-bottom:20px; }
+  .tabbar { bottom:20px; }
+  .demo-mark { position:fixed; inset:0; z-index:2147483647; pointer-events:none; }
+  .demo-mark span { position:absolute; left:0; right:0; bottom:0; background:#d00000; color:#fff; text-align:center; font:bold 12px/20px sans-serif; }
+</style>
 </head>
 <body>
+<div class="demo-mark"><span>デモ画面・架空のデータです（実在の口座ではありません）</span></div>
 <div class="phone">
 
 <div id="screen-home" style="display:none">
