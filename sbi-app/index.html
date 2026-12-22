@@ -452,15 +452,18 @@
   .key.del { font-size:22px; color:#1f5fc4; }
 </style>
 <style>
-  /* デモ表示：全画面共通で最下部に常時表示（操作は妨げない） */
-  body { padding-bottom:20px; }
-  .tabbar { bottom:20px; }
-  .demo-mark { position:fixed; inset:0; z-index:2147483647; pointer-events:none; }
-  .demo-mark span { position:absolute; left:0; right:0; bottom:0; background:#5b5f66; color:#fff; text-align:center; font:normal 11px/20px sans-serif; }
+  /* デモ表示：全画面で常に見えるようにする（操作は妨げない）
+     ホーム＝「デビット」の上／入出金明細＝「取引メニュー」の上に置き、
+     そこが画面外のときは画面の端に固定。認証・PIN画面は最下部に固定 */
+  .demo-mark { background:#5b5f66; color:#fff; text-align:center; font:normal 11px/20px sans-serif; z-index:2147483647; pointer-events:none; }
+  #screen-home .demo-mark { position:sticky; top:0; bottom:83px; margin-top:14px; }
+  #screen-meisai .demo-mark { position:sticky; top:56px; }
+  #m-stickytabs { top:76px; }
+  #screen-auth, #screen-pin { padding-bottom:20px; }
+  #screen-auth .demo-mark, #screen-pin .demo-mark { position:fixed; left:0; right:0; bottom:0; }
 </style>
 </head>
 <body>
-<div class="demo-mark"><span>デモ画面・架空のデータです（実在の口座ではありません）</span></div>
 <div class="phone">
 
 <div id="screen-home" style="display:none">
@@ -585,6 +588,7 @@
     </div>
   </div>
 
+  <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
   <!-- debit -->
   <div class="section">
     <h2>デビット</h2>
@@ -761,6 +765,7 @@
       </div>
     </div>
 
+    <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="m-txmenu">
       <span class="cv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="dv"></span>
@@ -896,6 +901,7 @@
 
   <!-- ===== auth method selection (app launch) ===== -->
   <div id="screen-auth">
+    <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="statusbar">
       <div class="time">6:05</div>
       <div class="right">
@@ -913,6 +919,7 @@
 
   <!-- ===== PIN entry ===== -->
   <div id="screen-pin">
+    <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="statusbar">
       <div class="time">6:05</div>
       <div class="right">
