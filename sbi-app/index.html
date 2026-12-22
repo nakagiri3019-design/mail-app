@@ -452,13 +452,12 @@
   .key.del { font-size:22px; color:#1f5fc4; }
 </style>
 <style>
-  /* デモ表示：全画面で常に見えるようにする（操作は妨げない）
-     ホーム＝「デビット」の上／入出金明細＝「取引メニュー」の上に置き、
+  /* デモ表示（操作は妨げない）
+     入出金明細＝下の「任意の期間を…」の注意書きの上（.demo-note。銀行名が架空の版に限る）。ホーム＝「デビット」の上に置き、
      そこが画面外のときは画面の端に固定。認証・PIN画面は最下部に固定 */
   .demo-mark { background:#5b5f66; color:#fff; text-align:center; font:normal 11px/20px sans-serif; z-index:2147483647; pointer-events:none; }
   #screen-home .demo-mark { position:sticky; top:0; bottom:83px; margin-top:14px; }
-  #screen-meisai .demo-mark { position:sticky; top:56px; }
-  #m-stickytabs { top:76px; }
+  .demo-note { width:max-content; max-width:100%; margin-bottom:10px; padding:0 9px; border-radius:4px; background:#5b5f66; color:#fff; font:normal 11px/20px sans-serif; }
   #screen-auth, #screen-pin { padding-bottom:20px; }
   #screen-auth .demo-mark, #screen-pin .demo-mark { position:fixed; left:0; right:0; bottom:0; }
 </style>
@@ -495,7 +494,7 @@
   <!-- bank notice -->
   <div class="notice">
     <span class="tag">銀行からのお知らせ</span>
-    <div>【重要】銀行名が「住信SBIネット銀行」から「ドコモSMTBネット銀行」に変わりました <a href="#">詳細はこちら</a></div>
+    <div>【お知らせ】ヴェルディア銀行のシステムメンテナンスを予定しています <a href="#">詳細はこちら</a></div>
   </div>
 
   <!-- balance hero -->
@@ -504,7 +503,7 @@
       <span class="shield"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l8 3v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5z"/></svg></span>
       スマート認証NEO
     </div>
-    <div class="acct-name" id="acct-branch">第一ビジネス営業部（301）1000711</div>
+    <div class="acct-name" id="acct-branch">法人営業部（001）1000711</div>
     <div class="acct-pill">代表口座 円普通
       <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
     </div>
@@ -594,7 +593,7 @@
     <h2>デビット</h2>
     <div class="debit-card">
       <div class="debit-top">
-        <div class="card-img"><span class="neo">◆ NEOBANK</span><span class="mc"><i class="r"></i><i class="y"></i></span></div>
+        <div class="card-img"><span class="neo">VERDIA</span><span class="mc"><i class="r"></i><i class="y"></i></span></div>
         <div class="use">6月のご利用</div>
         <div class="amt">3,200<small> 円</small></div>
       </div>
@@ -686,15 +685,15 @@
   <!-- account info card -->
   <div class="infowrap">
     <div class="infocard">
-      <div class="inforow"><span class="k">銀行名</span><span class="v">住信SBIネット銀行</span></div>
-      <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v">0038</span></div>
-      <div class="inforow"><span class="k">支店番号-口座番号</span><span class="v" id="info-accountNo">301-1000711</span></div>
+      <div class="inforow"><span class="k">銀行名</span><span class="v">ヴェルディア銀行</span></div>
+      <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v">9999（架空）</span></div>
+      <div class="inforow"><span class="k">支店番号-口座番号</span><span class="v" id="info-accountNo">001-1000711</span></div>
       <div class="inforow"><span class="k">漢字氏名</span><span class="v" id="info-name">株式会社アークラボ</span></div>
       <div class="inforow"><span class="k">カナ氏名</span><span class="v" id="info-kana">カ）ア-クラボ</span></div>
       <div class="inforow"><span class="k">総預金残高</span><span class="v" id="info-balance">288,604円</span></div>
     </div>
   </div>
-  <div class="copyright">© SBI Sumishin Net Bank, Ltd.</div>
+  <div class="copyright">© Verdia Bank (Demo)</div>
 
   <!-- bottom nav -->
   <div class="tabbar">
@@ -765,7 +764,6 @@
       </div>
     </div>
 
-    <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="m-txmenu">
       <span class="cv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="dv"></span>
@@ -774,7 +772,7 @@
 
     <div class="notice">
       <span class="tag">銀行からのお知らせ</span>
-      <div>【重要】銀行名が「住信SBIネット銀行」から「ドコモSMTBネット銀行」に変わりました <a href="#">詳細はこちら</a></div>
+      <div>【お知らせ】ヴェルディア銀行のシステムメンテナンスを予定しています <a href="#">詳細はこちら</a></div>
     </div>
 
     <div class="m-bighead">入出金明細</div>
@@ -884,6 +882,7 @@
 
     <!-- footer note -->
     <div class="m-note">
+      <div class="demo-note">デモ画面・架空のデータです（実在の口座ではありません）</div>
       <p>任意の期間を表示する場合や、CSV・PDFをダウンロードする場合は「絞り込み」＞「期間」＞「期間指定」にて期間を選択してください。</p>
       <p>当社からの郵送による証明書が必要な場合は、「<a href="#">証明書・依頼書発行</a>」画面より、ご依頼ください。</p>
       <div class="arwlink"><span>›</span> 証明書等の発行方法についてはこちら</div>
@@ -896,7 +895,7 @@
       <div class="m-botrow">残高照会 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
       <div class="m-botrow">口座一覧 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
     </div>
-    <div class="copyright">© SBI Sumishin Net Bank, Ltd.</div>
+    <div class="copyright">© Verdia Bank (Demo)</div>
   </div>
 
   <!-- ===== auth method selection (app launch) ===== -->
@@ -1298,8 +1297,8 @@
   (function(){
     var info = _account.info;
     var e;
-    e = document.getElementById('acct-branch');    if (e) e.textContent = info.branch;
-    e = document.getElementById('info-accountNo'); if (e) e.textContent = info.accountNo;
+    e = document.getElementById('acct-branch');    if (e) e.textContent = '法人営業部（001）' + String(info.accountNo).split('-').pop();   // 支店は架空の名前・番号で表示
+    e = document.getElementById('info-accountNo'); if (e) e.textContent = '001-' + String(info.accountNo).split('-').pop();
     e = document.getElementById('info-name');      if (e) e.textContent = info.name;
     e = document.getElementById('info-kana');      if (e) e.textContent = info.kana;
     e = document.getElementById('info-balance');
