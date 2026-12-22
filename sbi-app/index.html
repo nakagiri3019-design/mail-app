@@ -21,13 +21,14 @@
     document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute('content', '法人口座' + PWA_NO[id]);
   })();
 </script>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="sbi_icon_192.png">
+<link rel="apple-touch-icon" href="brand_icon_180.png">
+<link rel="icon" href="brand_icon_192.png">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
-    --navy: #1f3a5f;
-    --navy-deep: #16304f;
+    --brand: #14584a;
+    --navy: var(--brand);
+    --navy-deep: color-mix(in srgb, var(--brand) 78%, #000);
     --blue-link: #1a73e8;
     --text: #1a1a1a;
     --text-sub: #8a8f97;
@@ -54,7 +55,7 @@
   .loading-ov.show { display: flex; }
   .black-ov { position: fixed; top:0; right:0; bottom:0; left:0; background:#000; display: none; z-index: 99999; }
   .black-ov.show { display: block; }
-  .loading-ov .spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #dbe3ec; border-top-color: #2074d4; animation: sbi-spin .8s linear infinite; }
+  .loading-ov .spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #dbe3ec; border-top-color: var(--brand); animation: sbi-spin .8s linear infinite; }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
   #m-listwrap { overflow-x: hidden; }
   @keyframes m-slide-r { from { transform: translateX(64px); opacity:.15; } to { transform: translateX(0); opacity:1; } }
@@ -113,11 +114,11 @@
      文字サイズ・太さは従来どおりなので、下線の有無以外の見た目は変わらない。 */
   .notice > div { color: var(--text); font-size: 14px; font-weight: 600; }
   .notice a { color: var(--text); font-size: 14px; text-decoration: underline; font-weight: 600; }
-  #screen-meisai .notice { background:#fff; border-top:2px solid #2074d4; margin-top:10px; }
+  #screen-meisai .notice { background:#fff; border-top:2px solid var(--brand); margin-top:10px; }
 
   /* ---- balance hero ---- */
   .hero {
-    background: radial-gradient(120% 130% at 80% 0%, #2a4a72 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    background: radial-gradient(120% 130% at 80% 0%, color-mix(in srgb, var(--brand) 82%, #fff) 0%, var(--navy) 45%, var(--navy-deep) 100%);
     color: #fff; padding: 12px 18px 14px;
     border-radius: 0;
   }
@@ -194,14 +195,14 @@
   .debit-top { display:flex; align-items:center; gap:16px; }
   .debit-top .card-img {
     width:84px;height:54px;border-radius:7px;
-    background:linear-gradient(135deg,#1b2a44,#2d4566);
+    background:linear-gradient(135deg,var(--navy-deep),var(--brand));
     position:relative; flex-shrink:0; overflow:hidden;
   }
   .card-img .neo { position:absolute; top:7px; left:8px; color:#fff; font-size:8px; font-weight:700; letter-spacing:.5px; }
   .card-img .mc { position:absolute; bottom:8px; right:9px; display:flex; }
   .card-img .mc i{ width:15px;height:15px;border-radius:50%; display:block; }
-  .card-img .mc .r{ background:#eb001b; }
-  .card-img .mc .y{ background:#f79e1b; margin-left:-7px; mix-blend-mode:screen; }
+  .card-img .mc .r{ background:#ffffff88; }
+  .card-img .mc .y{ background:#ffffff55; margin-left:-7px; mix-blend-mode:screen; }
   .debit-top .use { flex:1; font-size:16px; font-weight:600; }
   .debit-top .amt { font-size:23px; font-weight:700; }
   .debit-top .amt small{ font-size:13px; font-weight:600; }
@@ -245,7 +246,7 @@
   .promo-arrow { color:#b9bec5; font-size:24px; flex-shrink:0; padding:0 2px; }
   .promo {
     flex:1; border-radius:10px; overflow:hidden;
-    background:linear-gradient(120deg,#1f6fe0,#2f8be8);
+    background:linear-gradient(120deg,var(--brand),color-mix(in srgb, var(--brand) 80%, #fff));
     padding:14px 14px; color:#fff; position:relative;
   }
   .promo .head { display:flex; gap:3px; margin-bottom:8px; }
@@ -300,7 +301,7 @@
   #m-stickytabs .m-stktools { display:flex; justify-content:flex-end; gap:30px; padding:13px 22px; background:#fff; }
   /* 固定ヘッダーの月タブも月次グラフと同じ 6ヶ月表示＋横スワイプにする。
      縦paddingは据え置き（高さ不変）、横paddingはグラフ側と桁を揃えるため0にする。 */
-  #m-stickytabs .m-stkmonths { display:block; background:#2f8be8; padding:10px 0;
+  #m-stickytabs .m-stkmonths { display:block; background:color-mix(in srgb, var(--brand) 88%, #fff); padding:10px 0;
                                overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
                                scroll-snap-type:x mandatory; touch-action:pan-x pan-y;
                                scrollbar-width:none; -ms-overflow-style:none; }
@@ -336,7 +337,7 @@
   .m-check { display:flex; align-items:center; gap:9px; font-size:15px; }
   .m-check .box { width:24px; height:24px; border-radius:6px; background:#1f8fe0; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .m-applybtn { background:#34b36b; color:#fff; border-radius:10px; padding:17px 0; text-align:center; font-size:16px; font-weight:700; cursor:pointer; }
-  .m-monthtabs { display:flex; background:#2f8be8; }
+  .m-monthtabs { display:flex; background:color-mix(in srgb, var(--brand) 88%, #fff); }
   .m-monthtabs .mt {
     flex:1; text-align:center; color:#fff; font-size:16px; padding:13px 0; position:relative;
   }
@@ -397,7 +398,7 @@
   .m-tab.on { color:#1f6fd6; }
   .m-tab.on::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:#1f6fd6; }
 
-  .m-card { background:linear-gradient(160deg,#3b93ec 0%,#2074d4 100%); padding:16px 14px 0; }
+  .m-card { background:linear-gradient(160deg,color-mix(in srgb, var(--brand) 80%, #fff) 0%,var(--brand) 100%); padding:16px 14px 0; }
   .m-accs { display:flex; gap:10px; margin-bottom:16px; }
   .m-acc { background:rgba(255,255,255,.2); border-radius:9px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; color:#fff; font-size:15.5px; font-weight:600; }
   .m-acc.wide { flex:1; } .m-acc.narrow { width:92px; }
@@ -441,7 +442,7 @@
   .pin-title { font-size:17px; font-weight:600; color:#2b2f36; margin-bottom:34px; }
   .pin-dots { display:flex; justify-content:center; gap:18px; margin-bottom:46px; }
   .pin-dot { width:15px; height:15px; border-radius:50%; background:#c8ccd4; box-sizing:border-box; }
-  .pin-dot.filled { background:#1f3a5f; }
+  .pin-dot.filled { background:var(--brand); }
   .keypad-panel { margin-top:auto; background:#f7f8fa; border-top:1px solid #e5e7eb; }
   .keypad-header { padding:10px 16px 0; text-align:right; }
   .keypad-close { font-size:20px; color:#8a9ab0; cursor:pointer; padding:4px; }
@@ -452,13 +453,59 @@
   .key.del { font-size:22px; color:#1f5fc4; }
 </style>
 <style>
-  /* デモ表示：全画面で常に見えるようにする（操作は妨げない）
-     ホーム＝「デビット」の上／入出金明細＝「取引メニュー」の上に置き、
-     そこが画面外のときは画面の端に固定。認証・PIN画面は最下部に固定 */
+  /* デモ表示：位置は管理画面で選ぶ（body[data-demo]＝head／section／bottom／balance、admin.js）。非表示の選択肢はない。
+     section＝「デビット」の上（画面外のときは端に固定）。入出金明細は常に下の注意書きの上（.demo-chip.note）。認証・PIN画面は常に最下部 */
+  body[data-demo="head"] #screen-home .demo-mark, body[data-demo="balance"] #screen-home .demo-mark { display:none; }
+  body[data-demo="bottom"] #screen-home { padding-bottom:20px; }
+  body[data-demo="bottom"] #screen-home .demo-mark { position:fixed; left:0; right:0; bottom:0; }
+  body[data-demo="bottom"] .tabbar { bottom:20px; }
+  .demo-chip { display:none; font-size:10px; line-height:15px; font-weight:600; letter-spacing:0; padding:0 7px; border-radius:8px; background:#e6e8eb; color:#4a4f57; white-space:nowrap; vertical-align:middle; }
+  .demo-chip.inv { background:#ffffffe6; }
+  div.demo-chip.bal { width:max-content; margin:4px auto 0; }
+  body[data-demo="head"] .demo-chip.head, body[data-demo="balance"] .demo-chip.bal { display:inline-block; }
+  body[data-demo="balance"] div.demo-chip.bal { display:block; }
+  body[data-demo="head"] #screen-home .appbar { position:sticky; top:0; background:#fff; z-index:600; }
+  .appbar .title { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .blogo { display:flex; align-items:center; gap:6px; }
+  .demo-chip.note { display:block; width:max-content; margin-bottom:8px; }
+  /* 管理画面 */
+  #screen-admin { display:none; background:#f3f4f6; min-height:100vh; padding-bottom:90px; }
+  .adm-bar { position:sticky; top:0; z-index:600; background:#fff; border-bottom:1px solid var(--line); height:56px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .adm-bar .bk { position:absolute; left:16px; border:0; background:none; font-size:15px; color:var(--brand); padding:10px 0; }
+  .adm-sec { background:#fff; margin:12px; padding:16px; border-radius:12px; }
+  .adm-sec h3 { font-size:15px; margin-bottom:10px; }
+  .adm-sec p { font-size:12px; color:#6b7280; line-height:1.6; }
+  .adm-tabs { position:sticky; top:56px; z-index:600; display:flex; background:#fff; border-bottom:1px solid var(--line); }
+  .adm-tabs button { flex:1; border:0; background:none; padding:13px 0; font-size:12px; font-weight:700; color:#6b7280; border-bottom:3px solid transparent; }
+  .adm-tabs button.on { color:var(--brand); border-bottom-color:var(--brand); }
+  .adm-sec label.f { display:block; font-size:13px; color:#4a4f57; margin-bottom:12px; }
+  .adm-sec label.f input, .adm-sec label.f select { display:block; width:100%; margin-top:4px; padding:11px; font-size:16px; border:1px solid #cfd4da; border-radius:8px; background:#fff; color:var(--text); }
+  .adm-sec label.f input[type=range] { padding:6px 0; border:0; accent-color:var(--brand); }
+  .adm-sec .adm-btn { width:100%; margin:12px 0 0; }
+  .adm-sec .two { display:flex; gap:28px; }
+  .t-row { padding:12px 0; border-bottom:1px solid var(--line); font-size:13px; } .t-row:last-child { border:0; }
+  .t-row .b { display:flex; justify-content:space-between; align-items:baseline; margin:5px 0 8px; font-size:15px; font-weight:700; } .t-row .b .in { color:#1a9b5f; } .t-row .b small { font-size:11px; font-weight:400; color:#6b7280; }
+  .t-row .c { display:flex; gap:8px; } .t-row .c button { flex:1; padding:8px 0; border:1px solid #cfd4da; border-radius:8px; background:#fff; font-size:12px; color:#4a4f57; }
+  #adm-pvbar { display:none; position:fixed; left:0; right:0; bottom:110px; margin:0 auto; width:max-content; max-width:94%; z-index:5000; background:#222; color:#fff; border-radius:24px; padding:8px 10px 8px 18px; align-items:center; gap:8px; font-size:13px; } #adm-pvbar.show { display:flex; }
+  #adm-pvbar button { border:0; border-radius:16px; padding:8px 14px; font-size:13px; font-weight:700; background:#fff; color:#222; }
+  .sect-off { display:none !important; }
+  .hero .balance .num { font-size:calc(32px * var(--sz-bal,1)); }
+  .m-balline .big { font-size:calc(30px * var(--sz-bal,1)); }
+  .m-name { font-size:calc(12px * var(--sz-name,1)); }
+  .m-amt { font-size:calc(13px * var(--sz-amt,1)); }
+  #adm-pv { border-radius:12px; margin:12px; padding:18px; color:#fff; }
+  #adm-pv .l { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:700; }
+  #adm-pv-name { margin-top:6px; font-size:14px; }
+  #adm-shapes { display:flex; gap:8px; margin-bottom:14px; }
+  #adm-shapes button { flex:1; border:1px solid #cfd4da; border-radius:8px; background:#fff; color:#4a4f57; padding:9px 0; font-size:12px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  #adm-shapes button.on { border:2px solid var(--brand); color:var(--brand); }
+  #adm-color { width:64px; height:38px; vertical-align:middle; margin-left:10px; }
+  .adm-sec label.r { display:block; padding:9px 0; font-size:14px; } .adm-sec label.r input { margin-right:9px; }
+  .adm-btn { display:block; width:calc(100% - 24px); margin:12px; padding:14px; border:0; border-radius:10px; font-size:16px; font-weight:700; background:var(--brand); color:#fff; }
+  .adm-btn.sub { background:#fff; color:#4a4f57; border:1px solid #cfd4da; }
+  #adm-msg { position:fixed; left:12px; right:12px; bottom:20px; max-width:406px; margin:0 auto; z-index:5000; padding:12px 16px; border-radius:10px; background:#fff; box-shadow:0 2px 12px #0003; font-size:13px; font-weight:600; } #adm-msg:empty { display:none; } #adm-msg.ng { color:#c5221f; } #adm-msg.ok { color:#137333; }
   .demo-mark { background:#5b5f66; color:#fff; text-align:center; font:normal 11px/20px sans-serif; z-index:2147483647; pointer-events:none; }
-  #screen-home .demo-mark { position:sticky; top:0; bottom:83px; margin-top:14px; }
-  #screen-meisai .demo-mark { position:sticky; top:56px; }
-  #m-stickytabs { top:76px; }
+  body[data-demo="section"] #screen-home .demo-mark { position:sticky; top:0; bottom:83px; margin-top:14px; }
   #screen-auth, #screen-pin { padding-bottom:20px; }
   #screen-auth .demo-mark, #screen-pin .demo-mark { position:fixed; left:0; right:0; bottom:0; }
 </style>
@@ -482,31 +529,32 @@
   <div class="appbar">
     <div class="mail">
       <div class="mail-wrap">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 6 9-6"/></svg>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 6 9-6"/></svg>
         <span class="badge">26</span>
       </div>
     </div>
-    <div class="title">Business</div>
+    <div class="title"><span class="blogo"><i data-brand-logo="20"></i><span data-brand="logoText">VERDIA</span></span><span class="demo-chip head">デモ・架空データ</span></div>
     <div class="help">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r="1.1" fill="#1f3a5f" stroke="none"/></svg>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r="1.1" fill="var(--brand)" stroke="none"/></svg>
     </div>
   </div>
 
   <!-- bank notice -->
-  <div class="notice">
+  <div data-sect="notice" class="notice">
     <span class="tag">銀行からのお知らせ</span>
-    <div>【重要】銀行名が「住信SBIネット銀行」から「ドコモSMTBネット銀行」に変わりました <a href="#">詳細はこちら</a></div>
+    <div><span data-brand="notice"></span> <a href="#">詳細はこちら</a></div>
   </div>
 
   <!-- balance hero -->
   <div class="hero">
     <div class="smart">
       <span class="shield"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l8 3v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5z"/></svg></span>
-      スマート認証NEO
+      スマート認証
     </div>
-    <div class="acct-name" id="acct-branch">第一ビジネス営業部（301）1000711</div>
+    <div class="acct-name" id="acct-branch">法人営業部（001）1000711</div>
+    <div class="demo-chip bal inv">デモ・架空データ</div>
     <div class="acct-pill">代表口座 円普通
-      <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></span>
     </div>
     <div class="balance">
       <span class="num" id="home-balance">288,329</span><span class="yen">円</span>
@@ -544,16 +592,16 @@
     </div>
 
     <div class="cell">
-      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
       <div class="lbl">お客さま情報</div>
     </div>
     <div class="cell">
-      <div class="ico imgico"><img src="icons/icon_payeasy.png" alt="Pay-easy"></div>
+      <div class="ico imgico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg></div>
       <div class="lbl">税金等支払</div>
     </div>
     <div class="cell">
       <div class="camp-tag">キャンペーン中</div>
-      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.6"><circle cx="11" cy="12" r="8"/><path d="M11 8v4l2.5 1.5"/><text x="7" y="15" font-size="8" fill="#1f3a5f" stroke="none">¥</text></svg></div>
+      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.6"><circle cx="11" cy="12" r="8"/><path d="M11 8v4l2.5 1.5"/><text x="7" y="15" font-size="8" fill="var(--brand)" stroke="none">¥</text></svg></div>
       <div class="lbl">円定期預金</div>
     </div>
     <div class="cell">
@@ -566,11 +614,11 @@
       <div class="lbl">ビジネスメンバー管理</div>
     </div>
     <div class="cell">
-      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><text x="8" y="16" font-size="11" font-weight="700" fill="#1f3a5f" stroke="none">P</text></svg></div>
+      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><text x="8" y="16" font-size="11" font-weight="700" fill="var(--brand)" stroke="none">P</text></svg></div>
       <div class="lbl">ポイント</div>
     </div>
     <div class="cell">
-      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.6"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 10h18M7 14l-2-2M7 14l2-2M7 14V8"/><circle cx="16" cy="14" r="3"/><path d="M18.2 16.2L20 18"/></svg></div>
+      <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.6"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 10h18M7 14l-2-2M7 14l2-2M7 14V8"/><circle cx="16" cy="14" r="3"/><path d="M18.2 16.2L20 18"/></svg></div>
       <div class="lbl">振込結果照会</div>
     </div>
     <div class="cell alt">
@@ -580,7 +628,7 @@
   </div>
 
   <!-- loan banner -->
-  <div class="loan">
+  <div data-sect="loan" class="loan">
     <div class="robot"><img src="icons/loan_robot.png" alt="" style="width:64px;height:64px;object-fit:contain;"></div>
     <div class="txt">
       口座のご利用だけで借入条件をご案内。必要な時、最短当日ですぐにお借入いただけます！
@@ -590,16 +638,16 @@
 
   <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
   <!-- debit -->
-  <div class="section">
+  <div class="section" data-sect="debit">
     <h2>デビット</h2>
     <div class="debit-card">
       <div class="debit-top">
-        <div class="card-img"><span class="neo">◆ NEOBANK</span><span class="mc"><i class="r"></i><i class="y"></i></span></div>
+        <div class="card-img"><span class="neo" data-brand="logoText">VERDIA</span><span class="mc"><i class="r"></i><i class="y"></i></span></div>
         <div class="use">6月のご利用</div>
         <div class="amt">3,200<small> 円</small></div>
       </div>
       <div class="debit-pay">
-        <span class="gpay"><b>G</b><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><b>l</b><span class="g2">e</span>&nbsp;Pay</span>
+        <span class="gpay">スマホ決済</span>
         <span class="set">設定</span>
         <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></span>
       </div>
@@ -607,7 +655,7 @@
   </div>
 
   <!-- purpose accounts -->
-  <div class="section">
+  <div class="section" data-sect="purpose">
     <h2>目的別口座</h2>
     <div class="purpose">
       <div class="pcard green">
@@ -628,26 +676,26 @@
   </div>
 
   <!-- products in use -->
-  <div class="section">
+  <div class="section" data-sect="products">
     <h2>ご利用中の商品</h2>
     <div class="products">
       <div class="prod">
-        <svg width="40" height="30" viewBox="0 0 44 32" fill="none" stroke="#1f3a5f" stroke-width="1.6"><rect x="2" y="3" width="40" height="18" rx="3"/><text x="8" y="15" font-size="8" font-weight="800" fill="#1f3a5f">DEBIT</text><circle cx="33" cy="24" r="5"/><path d="M33 21v1.5M33 25.5V27M30.3 22.5l1.3.7M34.4 24.8l1.3.7M30.3 25.5l1.3-.7"/></svg>
+        <svg width="40" height="30" viewBox="0 0 44 32" fill="none" stroke="var(--brand)" stroke-width="1.6"><rect x="2" y="3" width="40" height="18" rx="3"/><text x="8" y="15" font-size="8" font-weight="800" fill="var(--brand)">DEBIT</text><circle cx="33" cy="24" r="5"/><path d="M33 21v1.5M33 25.5V27M30.3 22.5l1.3.7M34.4 24.8l1.3.7M30.3 25.5l1.3-.7"/></svg>
         デビット管理
       </div>
       <div class="prod">
-        <svg width="36" height="32" viewBox="0 0 28 26" fill="none" stroke="#1f3a5f" stroke-width="1.5"><circle cx="9" cy="7" r="3"/><circle cx="19" cy="9" r="2.5"/><path d="M3 17c0-3 3-5 6-5s6 2 6 5M14 18c0-2 2.5-3.5 5-3.5s5 1.5 5 3.5"/><rect x="9" y="19" width="10" height="5" rx="1"/><text x="10.5" y="23" font-size="4.5" fill="#1f3a5f" stroke="none">BIZ</text></svg>
+        <svg width="36" height="32" viewBox="0 0 28 26" fill="none" stroke="var(--brand)" stroke-width="1.5"><circle cx="9" cy="7" r="3"/><circle cx="19" cy="9" r="2.5"/><path d="M3 17c0-3 3-5 6-5s6 2 6 5M14 18c0-2 2.5-3.5 5-3.5s5 1.5 5 3.5"/><rect x="9" y="19" width="10" height="5" rx="1"/><text x="10.5" y="23" font-size="4.5" fill="var(--brand)" stroke="none">BIZ</text></svg>
         ビジネスメンバー管理
       </div>
     </div>
   </div>
 
   <!-- transactions -->
-  <div class="section" style="padding-bottom:6px"><h2>最近の入出金</h2></div>
-  <div id="home-recent-txn"></div>
+  <div class="section" data-sect="recent" style="padding-bottom:6px"><h2>最近の入出金 <span class="demo-chip bal">デモ・架空データ</span></h2></div>
+  <div id="home-recent-txn" data-sect="recent"></div>
 
   <!-- promo banner -->
-  <div class="promo-wrap">
+  <div data-sect="promo" class="promo-wrap">
     <span class="promo-arrow">‹</span>
     <div class="promo">
       <div class="head"><span>振</span><span>込</span><span>優</span><span>遇</span><span>プ</span><span>ロ</span><span>グ</span><span>ラ</span><span>ム</span></div>
@@ -655,30 +703,30 @@
     </div>
     <span class="promo-arrow">›</span>
   </div>
-  <div class="dots">
+  <div data-sect="promo" class="dots">
     <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
     <span class="pp">▶❙❙</span>
   </div>
 
   <!-- list links -->
-  <div class="links">
+  <div data-sect="links" class="links">
     <div class="link-row">お知らせ一覧 <span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></span></div>
     <div class="link-row">プレスリリース一覧 <span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></span></div>
     <div class="link-row">キャンペーン一覧 <span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></span></div>
   </div>
 
   <!-- help 3 -->
-  <div class="help3">
+  <div data-sect="help" class="help3">
     <div class="h">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
       メンテナンス情報
     </div>
     <div class="h">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.5"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 1-2z"/><path d="M13 11h5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2v2l-3-2"/></svg>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.5"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 1-2z"/><path d="M13 11h5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2v2l-3-2"/></svg>
       困ったときは
     </div>
     <div class="h">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r="1" fill="#1f3a5f" stroke="none"/></svg>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r="1" fill="var(--brand)" stroke="none"/></svg>
       よくあるご質問
     </div>
   </div>
@@ -686,20 +734,20 @@
   <!-- account info card -->
   <div class="infowrap">
     <div class="infocard">
-      <div class="inforow"><span class="k">銀行名</span><span class="v">住信SBIネット銀行</span></div>
-      <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v">0038</span></div>
-      <div class="inforow"><span class="k">支店番号-口座番号</span><span class="v" id="info-accountNo">301-1000711</span></div>
+      <div class="inforow"><span class="k">銀行名</span><span class="v" data-brand="bankName">ヴェルディア銀行</span></div>
+      <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v">9999（架空）</span></div>
+      <div class="inforow"><span class="k">支店番号-口座番号</span><span class="v" id="info-accountNo">001-1000711</span></div>
       <div class="inforow"><span class="k">漢字氏名</span><span class="v" id="info-name">株式会社アークラボ</span></div>
       <div class="inforow"><span class="k">カナ氏名</span><span class="v" id="info-kana">カ）ア-クラボ</span></div>
-      <div class="inforow"><span class="k">総預金残高</span><span class="v" id="info-balance">288,604円</span></div>
+      <div class="inforow"><span class="k">総預金残高 <span class="demo-chip bal">デモ・架空データ</span></span><span class="v" id="info-balance">288,604円</span></div>
     </div>
   </div>
-  <div class="copyright">© SBI Sumishin Net Bank, Ltd.</div>
+  <div class="copyright" data-brand="copyright">© Verdia Bank (Demo)</div>
 
   <!-- bottom nav -->
   <div class="tabbar">
     <div class="tab active">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="#1f3a5f"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3c2 2 2 5 0 7-2-2-2-5 0-7zm0 14c-2-2-2-5 0-7 2 2 2 5 0 7z"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--brand)"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3c2 2 2 5 0 7-2-2-2-5 0-7zm0 14c-2-2-2-5 0-7 2 2 2 5 0 7z"/></svg>
       ホーム
     </div>
     <div class="tab">
@@ -714,7 +762,7 @@
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.7"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 10h18"/></svg>
       口座情報
     </div>
-    <div class="tab">
+    <div class="tab" onclick="Admin.open()" style="cursor:pointer">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="#9aa0a6"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
       メニュー
     </div>
@@ -739,8 +787,8 @@
     </div>
     <div id="m-stickytabs">
       <div class="m-stktools">
-        <span class="m-tool"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><path d="M9 8h11M4 8h1M14 16h6M4 16h8"/></svg> 絞り込み</span>
-        <span class="m-tool"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><path d="M12 3v12M12 15l-4-4M12 15l4-4M4 19h16"/></svg> ダウンロード</span>
+        <span class="m-tool"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><path d="M9 8h11M4 8h1M14 16h6M4 16h8"/></svg> 絞り込み</span>
+        <span class="m-tool"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8"><path d="M12 3v12M12 15l-4-4M12 15l4-4M4 19h16"/></svg> ダウンロード</span>
       </div>
       <div class="m-stkmonths" id="m-stkmonths">
        <div class="m-stktrack" id="m-stktrack">
@@ -765,16 +813,15 @@
       </div>
     </div>
 
-    <div class="demo-mark">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="m-txmenu">
       <span class="cv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
       <span class="dv"></span>
       <span class="lb">取引メニュー</span>
     </div>
 
-    <div class="notice">
+    <div data-sect="notice" class="notice">
       <span class="tag">銀行からのお知らせ</span>
-      <div>【重要】銀行名が「住信SBIネット銀行」から「ドコモSMTBネット銀行」に変わりました <a href="#">詳細はこちら</a></div>
+      <div><span data-brand="notice"></span> <a href="#">詳細はこちら</a></div>
     </div>
 
     <div class="m-bighead">入出金明細</div>
@@ -785,8 +832,8 @@
     </div>
 
     <div class="m-tools">
-      <span class="m-tool" id="tool-filter" onclick="toggleFilter()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><path d="M9 8h11M4 8h1M14 16h6M4 16h8"/></svg> 絞り込み</span>
-      <span class="m-tool" id="tool-download" onclick="toggleDownload()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><path d="M12 3v12M12 15l-4-4M12 15l4-4M4 19h16"/></svg> ダウンロード</span>
+      <span class="m-tool" id="tool-filter" onclick="toggleFilter()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="16" r="2"/><path d="M9 8h11M4 8h1M14 16h6M4 16h8"/></svg> 絞り込み</span>
+      <span class="m-tool" id="tool-download" onclick="toggleDownload()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8"><path d="M12 3v12M12 15l-4-4M12 15l4-4M4 19h16"/></svg> ダウンロード</span>
     </div>
     <div id="m-filterpanel" class="m-panel">
       <div class="card">
@@ -884,6 +931,7 @@
 
     <!-- footer note -->
     <div class="m-note">
+      <div class="demo-chip note">デモ・架空データ</div>
       <p>任意の期間を表示する場合や、CSV・PDFをダウンロードする場合は「絞り込み」＞「期間」＞「期間指定」にて期間を選択してください。</p>
       <p>当社からの郵送による証明書が必要な場合は、「<a href="#">証明書・依頼書発行</a>」画面より、ご依頼ください。</p>
       <div class="arwlink"><span>›</span> 証明書等の発行方法についてはこちら</div>
@@ -896,8 +944,17 @@
       <div class="m-botrow">残高照会 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
       <div class="m-botrow">口座一覧 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
     </div>
-    <div class="copyright">© SBI Sumishin Net Bank, Ltd.</div>
+    <div class="copyright" data-brand="copyright">© Verdia Bank (Demo)</div>
   </div>
+
+  <!-- ===== 管理画面（admin.js） ===== -->
+  <div id="screen-admin">
+    <div class="adm-bar"><button class="bk" onclick="showScreen('screen-home')">‹ ホーム</button>デモ管理画面</div>
+    <div class="adm-tabs"><button value="account">口座設定</button><button value="tx">入出金データ</button><button value="design">デザイン</button><button value="backup">バックアップ</button></div>
+    <div id="adm-body"></div>
+    <div id="adm-msg" role="status"></div>
+  </div>
+  <div id="adm-pvbar"><span>プレビュー中</span><button id="pv-back">編集に戻る</button><button id="pv-save">保存</button></div>
 
   <!-- ===== auth method selection (app launch) ===== -->
   <div id="screen-auth">
@@ -943,6 +1000,7 @@
   <div class="loading-ov" id="loading-ov"><div class="spinner"></div></div>
   <div class="black-ov" id="black-ov"></div>
 
+<script src="admin.js"></script>
 <script>
   // ---- icons for transaction types ----
   var ICON = {
@@ -1276,7 +1334,8 @@
   }
   function initPage() {  var _urlParams = new URLSearchParams(location.search);
   var _userKey = _urlParams.get('user') || 'nakagiri';
-  var _account = ACCOUNTS[_userKey] || ACCOUNTS['nakagiri'];
+  if (!ACCOUNTS[_userKey]) _userKey = 'nakagiri';
+  var _account = Admin.overlay(_userKey, ACCOUNTS[_userKey]);   // 管理画面での変更を重ねる
   MONTHS = _account.months;
 
   // 残高表示を選択口座の最新値に更新
@@ -1327,7 +1386,7 @@
         var color = isPos ? ' style="color:#1a9b5f"' : '';
         html += '<div class="txn">'
               + '<div><div class="date">' + monthPart + curDay + '</div>'
-              + '<div class="name">' + d.name + '</div></div>'
+              + '<div class="name">' + Admin.esc(d.name) + '</div></div>'
               + '<div class="val"' + color + '>' + d.amt + ' <small>円</small></div>'
               + '</div>';
         count++;
@@ -1368,7 +1427,7 @@
       if (d.t==='fee'){ h += '<div class="m-feehead">振込手数料</div>'; continue; }
       var ic = resolveIc(d);
       var icoInner = (ic==='atm') ? 'ATM' : ICON[ic];
-      var midTop = d.invoice ? invoiceBtn : '<div class="m-name'+(d.blue?' blue':'')+'">'+d.name+'</div>';
+      var midTop = d.invoice ? invoiceBtn : '<div class="m-name'+(d.blue?' blue':'')+'">'+Admin.esc(d.name)+'</div>';
       h += '<div class="m-row">'
         +   '<div class="m-ico '+ic+'">'+icoInner+'</div>'
         +   '<div class="m-mid">'+midTop
@@ -1435,7 +1494,7 @@
 
   var _chartInit = false;
   function showScreen(id){
-    ['screen-auth','screen-pin','screen-home','screen-meisai'].forEach(function(s){
+    ['screen-auth','screen-pin','screen-home','screen-meisai','screen-admin'].forEach(function(s){
       document.getElementById(s).style.display = (s===id) ? 'block' : 'none';
     });
     window.scrollTo(0,0);
@@ -1578,8 +1637,12 @@
     ? 'http://localhost:8400'
     : 'https://meisai-pdf-server.onrender.com';
 
+  // PDFサーバーの雛形（template.pdf）は実在銀行の名称・住所・社印入りなので、架空銀行の雛形ができるまで作成しない
+  const PDF_READY = false;
+
   async function downloadPDF() {
     const btn = document.getElementById('btn-pdf-dl');
+    if (!PDF_READY) { if (btn) btn.textContent = 'PDFは準備中です'; return; }
     const original = btn ? btn.textContent : '';
     try {
       if (btn) btn.textContent = 'PDF作成中…';
