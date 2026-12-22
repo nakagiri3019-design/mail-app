@@ -1,9 +1,8 @@
 ﻿const CACHE_PREFIX = 'sbi-app-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v204';
+const CACHE_NAME = CACHE_PREFIX + 'v205';
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './admin.js',
   './manifest.json',
   './manifest-nakagiri.json',
   './manifest-avantia.json',
@@ -14,16 +13,17 @@ const PRECACHE_URLS = [
   './manifest-sys.json',
   './manifest-eightrun.json',
   './manifest-yks.json',
-  './brand_icon_192.png',
-  './brand_icon_512.png',
-  './brand_icon_maskable_192.png',
-  './brand_icon_maskable_512.png',
-  './brand_icon_180.png',
+  './sbi_icon_192.png',
+  './sbi_icon_512.png',
+  './sbi_icon_maskable_192.png',
+  './sbi_icon_maskable_512.png',
+  './apple-touch-icon.png',
   './icons/icon_atm.png',
   './icons/icon_debit.png',
   './icons/icon_furikomi.png',
   './icons/icon_meisai.png',
   './icons/icon_member.png',
+  './icons/icon_payeasy.png',
   './icons/icon_zandaka.png',
   './icons/loan_robot.png',
 ];
