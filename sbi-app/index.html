@@ -54,6 +54,9 @@
   .loading-ov.show { display: flex; }
   .black-ov { position: fixed; top:0; right:0; bottom:0; left:0; background:#000; display: none; z-index: 99999; }
   .black-ov.show { display: block; }
+  /* levanta の黒画面演出中だけ（startBlackDemo が html に付け外しする）：上下のセーフエリアも黒くする */
+  html.black-demo, html.black-demo body { background: #000; }
+  html.black-demo .black-ov { top: calc(-60px - env(safe-area-inset-top, 0px)); bottom: calc(-60px - env(safe-area-inset-bottom, 0px)); }
   .loading-ov .spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #dbe3ec; border-top-color: #2074d4; animation: sbi-spin .8s linear infinite; }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
   #m-listwrap { overflow-x: hidden; }
@@ -1458,10 +1461,18 @@
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
     var ov = document.getElementById('black-ov');
+    var root = document.documentElement;
+    var theme = document.querySelector('meta[name="theme-color"]');
+    var themeBefore = theme.getAttribute('content');
+    // 黒画面の間だけ、上下のセーフエリア（ステータスバー・ホームインジケーター）も黒くする
+    theme.setAttribute('content', '#000000');
+    root.classList.add('black-demo');
     ov.classList.add('show');
     setTimeout(function open(){
       if (!_accountReady) { setTimeout(open, 100); return; }
       showScreen('screen-home'); ov.classList.remove('show');
+      root.classList.remove('black-demo');
+      theme.setAttribute('content', themeBefore);
     }, 5000);
   }
   function pinLogin(){
