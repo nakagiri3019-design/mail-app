@@ -1,5 +1,5 @@
 ﻿const CACHE_PREFIX = 'sbi-app-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v213';
+const CACHE_NAME = CACHE_PREFIX + 'v214';
 const PRECACHE_URLS = [
   './',
   './index.html',

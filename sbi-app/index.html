@@ -1453,6 +1453,17 @@
   }
   // ▼▼ 黒画面5秒演出のON/OFFスイッチ。動画撮影時だけ true にする ▼▼
   var BLACK_OVERLAY = false;
+  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に認証画面の代わりに黒画面5秒→ホームを自動表示する。false にすると元の認証画面に戻る ▼▼
+  const DEMO_BLACK_LEVANTA = true;
+  var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
+  function startBlackDemo(){
+    var ov = document.getElementById('black-ov');
+    ov.classList.add('show');
+    setTimeout(function open(){
+      if (!_accountReady) { setTimeout(open, 100); return; }
+      showScreen('screen-home'); ov.classList.remove('show');
+    }, 5000);
+  }
   function pinLogin(){
     pin = ''; updateDots();
     renderKeypad();
@@ -1537,12 +1548,15 @@
         ACCOUNTS[a.id] = { info: a.info, months: _mo };
       });
       initPage();
+      _accountReady = true;
     })
     .catch(function(){
       ACCOUNTS['nakagiri'] = { info: { branch:'第一ビジネス営業部（301）1000711', accountNo:'301-1000711', name:'株式会社アークラボ', kana:'カ）ア-クラボ' }, months: Object.assign({ jun: _FALLBACK_JUN }, _MONTHS_BASE) };
       initPage();
+      _accountReady = true;
     });
-  showScreen('screen-auth');
+  if (DEMO_BLACK_LEVANTA && new URLSearchParams(location.search).get('user') === 'levanta') startBlackDemo();
+  else showScreen('screen-auth');
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js', { scope: './' })
       .then(function(reg){ console.log('SW registered, scope:', reg.scope); })
