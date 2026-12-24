@@ -5,7 +5,7 @@
 // ・上書きされる側は、必ず端末内の控え（かクラウドの履歴）に残してから置き換える
 (function () {
   'use strict';
-  var ACCOUNTS = ['levanta'];   // クラウド同期を使う口座。ここにない口座は通信部品も読み込まない
+  var ACCOUNTS = ['nakagiri', 'avantia', 'efstyle', 'mentor', 'levanta', 'mediafounder', 'vaion', 'sys', 'eightrun', 'yks'];   // クラウド同期を使う口座。ここにない口座は通信部品も読み込まない
   var ON = 'sbi-demo-cloud-on', META = 'sbi-demo-cloud-v1:';
   var A = null, E = null, user = '', email = '', role = null, uid = '', stopWatch = null, loading = null;
   var phase = 'off', remote = null, conflict = '', err = '', busy = false, retry = 0, hist = null, wait = null, epoch = 0;
