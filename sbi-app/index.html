@@ -1477,7 +1477,7 @@
   }
   // ▼▼ 黒画面5秒演出のON/OFFスイッチ。動画撮影時だけ true にする ▼▼
   var BLACK_OVERLAY = false;
-  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる1.5秒→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
+  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる2.5秒→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
   const DEMO_BLACK_LEVANTA = true;
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
@@ -1513,7 +1513,7 @@
     setTimeout(function open(){
       if (!_accountReady) { setTimeout(open, 100); return; }
       // 色を元に戻してから、ホームの骨組み＋くるくる → ホーム
-      showHomeSkeleton(1500);
+      showHomeSkeleton(2500);
       ov.classList.remove('show');
       root.classList.remove('black-demo');
       theme.setAttribute('content', themeBefore);
