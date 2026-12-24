@@ -1,8 +1,11 @@
 ﻿const CACHE_PREFIX = 'sbi-app-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v224';
+const CACHE_NAME = CACHE_PREFIX + 'v225';
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './bankcheck.js',
+  './cloudsync.js',
+  './admin.js',
   './manifest.json',
   './manifest-nakagiri.json',
   './manifest-avantia.json',
@@ -51,6 +54,7 @@ self.addEventListener('activate', (event) => {
 // Network-first: 常に最新を取得し、オフライン時はキャッシュにフォールバック
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;   // クラウド同期などの外部通信には関わらない
   event.respondWith(
     fetch(event.request).then((response) => {
       if (response.ok && response.type === 'basic') {
