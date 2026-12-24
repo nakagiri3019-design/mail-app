@@ -60,29 +60,33 @@
   html.demo-lock body { pointer-events: none; }  /* 演出中（認証画面の1秒〜ホームが出るまで）は操作させない */
   html.black-demo .black-ov { top: calc(-60px - env(safe-area-inset-top, 0px)); bottom: calc(-60px - env(safe-area-inset-bottom, 0px)); }
   .loading-ov .spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #dbe3ec; border-top-color: #2074d4; animation: sbi-spin .8s linear infinite; }
-  /* levanta の演出中だけ（showHomeSkeleton が html に home-skel を付け外しする）：スケルトン版ホーム
-     本物のホームをいったん全部隠し（実データは描画しない）、ヘッダー・青いカードの地・下ナビ・デモ表記だけを見せて、
-     口座名／残高／ポイントの位置にバー、メニューの位置に丸（4つ×2段）を置く。要素の大きさは変えないので切替時にずれない */
-  html.home-skel { overflow: hidden; --sk: #e6e9ed; --sk-hero: #c9d1db; }
-  html.home-skel .loading-ov { background: transparent; }
+  /* levanta の演出中だけ：スケルトン版ホーム（.skel-layer）
+     showHomeSkeleton がホームを複製して前面に重ね、最後にこの層だけをフェードアウトさせて本物のホームを出す。
+     複製の中身は隠し（実データは描画しない）、ヘッダー・青いカードの地・下ナビ・デモ表記だけを見せて、残りはグレーの丸とバーにする。
+     本物のホームも html.home-skel の間は描画しない */
+  html.home-skel, html.skel-fade { overflow: hidden; }
   html.home-skel #screen-home { visibility: hidden; }
-  html.home-skel #screen-home :is(.appbar, .tabbar, .demo-note) { visibility: visible; }
-  html.home-skel #screen-home .badge { visibility: hidden; }
-  html.home-skel #screen-home .hero { visibility: visible; }
-  html.home-skel #screen-home .hero * { visibility: hidden; }
-  html.home-skel #screen-home .hero :is(.acct-name, .balance, .hero-stats) { position: relative; }
-  html.home-skel #screen-home .hero :is(.acct-name, .balance, .hero-stats)::before {
+  .skel-progress { display: none; }
+  .skel-layer { position: fixed; top: 0; bottom: 0; left: 0; right: 0; max-width: 430px; margin: 0 auto; overflow: hidden; background: #fff; z-index: 9990; --sk: #dde1e6; --sk-hero: #c9d1db; transition: opacity .5s ease; }
+  html.skel-fade .skel-layer { opacity: 0; }
+  .skel-layer .loading-ov { position: absolute; background: rgba(208,212,218,.38); }  /* 全体を薄いグレーがからせる */
+  .skel-layer .skel-home { visibility: hidden; }
+  .skel-layer :is(.appbar, .tabbar, .hero, .demo-note) { visibility: visible; }
+  .skel-layer :is(.badge, .hero *, .grid .ico > *) { visibility: hidden; }
+  .skel-layer .hero :is(.acct-name, .balance, .hero-stats) { position: relative; }
+  .skel-layer .hero :is(.acct-name, .balance, .hero-stats)::before {
     content: ""; visibility: visible; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: 180px; height: 14px; border-radius: 8px; background: var(--sk-hero);
   }
-  html.home-skel #screen-home .hero .balance::before { width: 210px; height: 30px; }
-  html.home-skel #screen-home .hero .hero-stats::before { width: 250px; }
-  html.home-skel #screen-home .grid .cell:nth-child(-n+8) .ico { visibility: visible; background: var(--sk) !important; border-radius: 50% !important; }
-  html.home-skel #screen-home .grid .ico > * { visibility: hidden; }
-  /* ヘッダー直下のプログレスバー：骨組みの表示中だけ出て、左 0% → 右 100% に伸びる（時間は showHomeSkeleton が --skel-ms で渡す） */
-  .skel-progress { display: none; }
-  html.home-skel .skel-progress { display: block; position: absolute; left: 0; right: 0; top: 100%; height: 4px; background: #dbe3ec; overflow: hidden; z-index: 1; }
-  html.home-skel .skel-progress i { display: block; height: 100%; background: #2f8be8; transform-origin: left; animation: skel-progress var(--skel-ms, 2400ms) linear both; }
+  .skel-layer .hero .balance::before { width: 210px; height: 30px; }
+  .skel-layer .hero .hero-stats::before { width: 250px; }
+  .skel-layer .skel-home .grid .cell .ico { visibility: visible; background: var(--sk) !important; border-radius: 50% !important; }
+  .skel-layer .skel-home :is(.grid .lbl, .loan, .section h2, .debit-card, .pcard, .prod, .promo, .infocard) { visibility: visible; color: transparent; background: var(--sk); border-color: transparent; border-radius: 8px; }
+  .skel-layer .skel-home :is(.loan, .debit-card, .pcard, .prod, .promo, .infocard) > * { visibility: hidden; }
+  .skel-layer .section h2 { width: max-content; }
+  /* ヘッダー直下のプログレスバー：ホームと同じ紺色。左 0% → 右 100% に伸び、フェードが終わるまで 100% のまま残る */
+  .skel-layer .skel-progress { display: block; position: absolute; left: 0; right: 0; top: 100%; height: 4px; background: #eef1f4; overflow: hidden; z-index: 10000; }
+  .skel-layer .skel-progress i { display: block; height: 100%; background: var(--navy); transform-origin: left; animation: skel-progress 2.5s linear both; }
   @keyframes skel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
   #m-listwrap { overflow-x: hidden; }
@@ -1483,7 +1487,7 @@
   }
   // ▼▼ 黒画面5秒演出のON/OFFスイッチ。動画撮影時だけ true にする ▼▼
   var BLACK_OVERLAY = false;
-  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる2.5秒→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
+  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる（バーが伸びる2.5秒＋到達後2.5秒）→0.5秒フェード→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
   const DEMO_BLACK_LEVANTA = true;
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
@@ -1491,22 +1495,40 @@
     showScreen('screen-auth');
     setTimeout(showBlackDemo, 1000);
   }
-  // ホームの骨組み（スケルトン）＋中央のくるくるを ms ミリ秒出してから、本物のホームに切り替える
-  function showHomeSkeleton(ms){
+  // ホームの骨組み（スケルトン）＋中央のくるくる → 本物のホーム
+  // バーが右端に届くまで 2.5秒（CSS の skel-progress）→ 届いた後もくるくるを holdMs ミリ秒 → 0.5秒（CSS の .skel-layer）でフェード
+  function showHomeSkeleton(holdMs){
     var root = document.documentElement;
-    var ov = document.getElementById('loading-ov');
-    root.style.setProperty('--skel-ms', (ms - 100) + 'ms');   // バーは切り替えの 0.1 秒前に 100% へ届かせる
     root.classList.add('home-skel');
     showScreen('screen-home');
-    ov.classList.add('show');
-    // 描画の開始が遅れた端末でも、バーが 100% に届いてから切り替える（待つのは最大 1 秒まで）
-    var barDone = false, waited = 0;
-    document.querySelector('.skel-progress i').addEventListener('animationend', function(){ barDone = true; }, { once: true });
-    setTimeout(function finish(){
-      if (!barDone && waited < 1000) { waited += 20; setTimeout(finish, 20); return; }
-      ov.classList.remove('show');
-      root.classList.remove('home-skel', 'demo-lock');
-    }, ms);
+    var home = document.getElementById('screen-home').cloneNode(true);
+    home.removeAttribute('id');
+    home.querySelectorAll('[id]').forEach(function(e){ e.removeAttribute('id'); });
+    home.className = 'skel-home';
+    var spin = document.getElementById('loading-ov').cloneNode(true);
+    spin.removeAttribute('id');
+    spin.classList.add('show');
+    var layer = document.createElement('div');
+    layer.className = 'skel-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.appendChild(home);
+    layer.appendChild(spin);
+    document.querySelector('.phone').appendChild(layer);
+    var reached = false;
+    function onReach(){
+      if (reached) return;
+      reached = true;
+      setTimeout(function(){
+        root.classList.add('skel-fade');       // 骨組みの層を薄くしていく
+        root.classList.remove('home-skel');    // 下にある本物のホームを描画する
+        setTimeout(function(){
+          layer.remove();
+          root.classList.remove('skel-fade', 'demo-lock');
+        }, 550);
+      }, holdMs);
+    }
+    layer.querySelector('.skel-progress i').addEventListener('animationend', onReach);
+    setTimeout(onReach, 3500);   // animationend が来ない場合の保険
   }
   function showBlackDemo(){
     var ov = document.getElementById('black-ov');
