@@ -1,11 +1,13 @@
 ﻿const CACHE_PREFIX = 'sbi-app-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v227';
+const CACHE_NAME = CACHE_PREFIX + 'v228';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './bankcheck.js',
   './cloudsync.js',
   './admin.js',
+  './statement.js',
+  './meisai_mincho.ttf',
   './manifest.json',
   './manifest-nakagiri.json',
   './manifest-avantia.json',

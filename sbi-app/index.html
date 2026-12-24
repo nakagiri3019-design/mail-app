@@ -967,6 +967,7 @@
 <script src="bankcheck.js"></script>
 <script src="cloudsync.js"></script>
 <script src="admin.js"></script>
+<script src="statement.js"></script>
 <script>
   // ---- icons for transaction types ----
   var ICON = {
@@ -1712,10 +1713,9 @@
     : 'https://meisai-pdf-server.onrender.com';
 
   async function downloadPDF() {
-    if (_isEdited()) {   // 管理画面で編集した口座（プレビュー中も）は明細PDFを作らない
-      alert('この口座は管理画面で編集されているため、明細PDFは作成できません。');
-      return;
-    }
+    // 公開版の全口座と、管理画面で編集した口座は、独自デザインのPDF（statement.js）を使う。
+    // 下のサーバー版は、手元（localhost）で未編集の口座を開いたときだけ
+    if (!_isLocalHost || _isEdited()) { Statement.open(); return; }
     const btn = document.getElementById('btn-pdf-dl');
     const original = btn ? btn.textContent : '';
     try {

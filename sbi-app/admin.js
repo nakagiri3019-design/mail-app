@@ -472,7 +472,7 @@
     $('adm-body').innerHTML = '<div class="adm-sec"><h3>書き出し</h3><p>この口座（' + esc(user) + '）の保存済みの変更を、JSON ファイルに書き出します。下書きは含みません。</p><button class="adm-btn" id="b-out">JSON を書き出す</button></div>'
       + '<div class="adm-sec"><h3>復元</h3><label class="f">バックアップの JSON ファイル<input type="file" id="b-file" accept=".json,application/json"></label><p>読み込んだ内容は下書きに入ります。プレビューで確認してから保存してください。</p></div>'
       + '<div class="adm-sec"><h3>元に戻す</h3><button class="adm-btn sub" id="b-prev">1つ前の保存内容を下書きに入れる</button><button class="adm-btn sub" id="b-reset">この口座を初期状態に戻す（下書き）</button><p>どちらも「保存して反映」を押すまで、画面の表示は変わりません。</p></div>'
-      + '<div class="adm-sec"><h3>この口座の状態</h3><p>' + (isEdited(saved) ? '編集済み（最終保存 ' + esc(new Date(saved.savedAt).toLocaleString('ja-JP')) + '）。編集した口座では明細PDFを作れません。' : '未編集（元データのまま）') + '</p></div>'
+      + '<div class="adm-sec"><h3>この口座の状態</h3><p>' + (isEdited(saved) ? '編集済み（最終保存 ' + esc(new Date(saved.savedAt).toLocaleString('ja-JP')) + '）。' : '未編集（元データのまま）') + '</p></div>'
       + '<div class="adm-sec"><h3>控え</h3><p>クラウドの内容に置き換える前などに、自動で残したものです（新しい順に5件まで）。</p>' + keeps().map(function (k, i) { return '<div class="adm-row">' + esc(new Date(k.at).toLocaleString('ja-JP')) + '<br>' + esc(k.reason) + '<div class="c" style="margin-top:7px"><button data-keep="' + i + '">下書きに入れる</button></div></div>'; }).join('') + '</div>';
     document.querySelectorAll('[data-keep]').forEach(function (b) { b.onclick = function () { var k = keeps()[Number(b.dataset.keep)], d = accept(k && k.data); if (d.error) return msg('この控えは使えません。' + d.error); toDraft(d.data, '控えを下書きに入れました'); }; });
     $('b-out').onclick = function () {
