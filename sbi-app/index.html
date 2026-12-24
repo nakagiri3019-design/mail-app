@@ -69,7 +69,8 @@
   .skel-progress { display: none; }
   .skel-layer { position: fixed; top: 0; bottom: 0; left: 0; right: 0; max-width: 430px; margin: 0 auto; overflow: hidden; background: #fff; z-index: 9990; --sk: #dde1e6; --sk-hero: #c9d1db; transition: opacity .5s ease; }
   html.skel-fade .skel-layer { opacity: 0; }
-  .skel-layer .loading-ov { position: absolute; background: rgba(208,212,218,.38); }  /* 全体を薄いグレーがからせる */
+  .skel-layer .loading-ov { position: absolute; background: rgba(208,212,218,.38); transition: background-color .3s ease; }  /* バーが伸びる間、全体を薄いグレーがからせる */
+  .skel-layer.reached .loading-ov { background: rgba(208,212,218,0); }  /* 右端に届いたら通常の配色へ（骨組みとくるくるは残す） */
   .skel-layer .skel-home { visibility: hidden; }
   .skel-layer :is(.appbar, .tabbar, .hero, .demo-note) { visibility: visible; }
   .skel-layer :is(.badge, .hero *, .grid .ico > *) { visibility: hidden; }
@@ -1496,7 +1497,7 @@
     setTimeout(showBlackDemo, 1000);
   }
   // ホームの骨組み（スケルトン）＋中央のくるくる → 本物のホーム
-  // バーが右端に届くまで 2.5秒（CSS の skel-progress）→ 届いた後もくるくるを holdMs ミリ秒 → 0.5秒（CSS の .skel-layer）でフェード
+  // 全体グレー＋バーが右端に届くまで 2.5秒（CSS の skel-progress）→ 通常の配色に戻し、骨組みとくるくるのまま holdMs ミリ秒 → 0.5秒（CSS の .skel-layer）でフェード
   function showHomeSkeleton(holdMs){
     var root = document.documentElement;
     root.classList.add('home-skel');
@@ -1518,6 +1519,7 @@
     function onReach(){
       if (reached) return;
       reached = true;
+      layer.classList.add('reached');          // グレーがかりを外して通常の配色に戻す（骨組みのまま）
       setTimeout(function(){
         root.classList.add('skel-fade');       // 骨組みの層を薄くしていく
         root.classList.remove('home-skel');    // 下にある本物のホームを描画する
