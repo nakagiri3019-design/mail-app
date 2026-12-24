@@ -57,6 +57,7 @@
   /* levanta の黒画面演出中だけ（startBlackDemo が html に付け外しする）：上下のセーフエリアも黒くする */
   html.black-demo, html.black-demo body, html.black-demo .phone { background: #000; }
   html.black-demo body { min-height: 100vh; min-height: 100lvh; }
+  html.demo-lock body { pointer-events: none; }  /* 演出中（認証画面の1秒〜ホームが出るまで）は操作させない */
   html.black-demo .black-ov { top: calc(-60px - env(safe-area-inset-top, 0px)); bottom: calc(-60px - env(safe-area-inset-bottom, 0px)); }
   .loading-ov .spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #dbe3ec; border-top-color: #2074d4; animation: sbi-spin .8s linear infinite; }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
@@ -1457,10 +1458,15 @@
   }
   // ▼▼ 黒画面5秒演出のON/OFFスイッチ。動画撮影時だけ true にする ▼▼
   var BLACK_OVERLAY = false;
-  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に認証画面の代わりに黒画面5秒→ホームを自動表示する。false にすると元の認証画面に戻る ▼▼
+  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→読み込み中1.5秒→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
   const DEMO_BLACK_LEVANTA = true;
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
+    document.documentElement.classList.add('demo-lock');
+    showScreen('screen-auth');
+    setTimeout(showBlackDemo, 1000);
+  }
+  function showBlackDemo(){
     var ov = document.getElementById('black-ov');
     var root = document.documentElement;
     var theme = document.querySelector('meta[name="theme-color"]');
@@ -1475,10 +1481,13 @@
     ov.classList.add('show');
     setTimeout(function open(){
       if (!_accountReady) { setTimeout(open, 100); return; }
-      showScreen('screen-home'); ov.classList.remove('show');
+      // 色を元に戻してから、いつもの読み込み表示（くるくる）→ ホーム
+      transitionTo('screen-home', 1500);
+      ov.classList.remove('show');
       root.classList.remove('black-demo');
       theme.setAttribute('content', themeBefore);
       viewport.setAttribute('content', viewportBefore);
+      setTimeout(function(){ root.classList.remove('demo-lock'); }, 1500);
     }, 5000);
   }
   function pinLogin(){
