@@ -60,23 +60,25 @@
   html.demo-lock body { pointer-events: none; }  /* 演出中（認証画面の1秒〜ホームが出るまで）は操作させない */
   html.black-demo .black-ov { top: calc(-60px - env(safe-area-inset-top, 0px)); bottom: calc(-60px - env(safe-area-inset-bottom, 0px)); }
   .loading-ov .spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #dbe3ec; border-top-color: #2074d4; animation: sbi-spin .8s linear infinite; }
-  /* levanta の演出中だけ（showHomeSkeleton が html に home-skel を付け外しする）：
-     本物のホームの文字・アイコンを灰色の骨組みに見せる。要素の大きさは変えないので、外したときに位置がずれない */
-  html.home-skel { overflow: hidden; --sk: #e6e9ed; --sk-hero: rgba(255,255,255,.2); }
+  /* levanta の演出中だけ（showHomeSkeleton が html に home-skel を付け外しする）：スケルトン版ホーム
+     本物のホームをいったん全部隠し（実データは描画しない）、ヘッダー・青いカードの地・下ナビ・デモ表記だけを見せて、
+     口座名／残高／ポイントの位置にバー、メニューの位置に丸（4つ×2段）を置く。要素の大きさは変えないので切替時にずれない */
+  html.home-skel { overflow: hidden; --sk: #e6e9ed; --sk-hero: #c9d1db; }
   html.home-skel .loading-ov { background: transparent; }
-  html.home-skel #screen-home *:not(.demo-note) { color: transparent !important; }
-  html.home-skel #screen-home svg > * { visibility: hidden; }
-  html.home-skel #screen-home img { opacity: 0; }
-  html.home-skel #screen-home :is(.badge, .camp-tag, .card-img > *, .hero .chev, .promo > *, .dots .pp) { visibility: hidden; }
-  html.home-skel #screen-home :is(h2, .acct-name) { width: max-content; }
-  html.home-skel #screen-home .acct-name { margin-left: auto; margin-right: auto; }
-  html.home-skel #screen-home :is(.appbar svg, .appbar .title, .grid .lbl, .robot, h2, .use, .amt, .gpay, .set, .pname, .pamt, .prod svg, .txn .date, .txn .name, .txn .val, .link-row svg, .help3 svg, .inforow .k, .inforow .v, .tab svg, .card-img, .promo) { background: var(--sk); border-radius: 6px; }
-  html.home-skel #screen-home .grid .ico { background: var(--sk) !important; border-radius: 50% !important; }
-  html.home-skel #screen-home .loan .txt { background: repeating-linear-gradient(var(--sk) 0 1em, transparent 1em 1.55em); }
-  html.home-skel #screen-home .pcard { background: #f3f4f6; }
-  html.home-skel #screen-home .hero :is(.shield, .acct-name, .acct-pill, .num, .label, .val) { background: var(--sk-hero); border-radius: 6px; }
-  html.home-skel #screen-home .hero :is(.shield, .acct-pill) { border-radius: 20px; }
-  html.home-skel #screen-home .hero-stats :is(.label, .val) { width: max-content; margin-left: auto; margin-right: auto; }
+  html.home-skel #screen-home { visibility: hidden; }
+  html.home-skel #screen-home :is(.appbar, .tabbar, .demo-note) { visibility: visible; }
+  html.home-skel #screen-home .badge { visibility: hidden; }
+  html.home-skel #screen-home .hero { visibility: visible; }
+  html.home-skel #screen-home .hero * { visibility: hidden; }
+  html.home-skel #screen-home .hero :is(.acct-name, .balance, .hero-stats) { position: relative; }
+  html.home-skel #screen-home .hero :is(.acct-name, .balance, .hero-stats)::before {
+    content: ""; visibility: visible; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 180px; height: 14px; border-radius: 8px; background: var(--sk-hero);
+  }
+  html.home-skel #screen-home .hero .balance::before { width: 210px; height: 30px; }
+  html.home-skel #screen-home .hero .hero-stats::before { width: 250px; }
+  html.home-skel #screen-home .grid .cell:nth-child(-n+8) .ico { visibility: visible; background: var(--sk) !important; border-radius: 50% !important; }
+  html.home-skel #screen-home .grid .ico > * { visibility: hidden; }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
   #m-listwrap { overflow-x: hidden; }
   @keyframes m-slide-r { from { transform: translateX(64px); opacity:.15; } to { transform: translateX(0); opacity:1; } }
