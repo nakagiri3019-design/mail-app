@@ -69,11 +69,15 @@
   .skel-progress { display: none; }
   .skel-layer { position: fixed; top: 0; bottom: 0; left: 0; right: 0; max-width: 430px; margin: 0 auto; overflow: hidden; background: #fff; z-index: 9990; --sk: #dde1e6; --sk-hero: #c9d1db; transition: opacity .5s ease; }
   html.skel-fade .skel-layer { opacity: 0; }
-  .skel-layer .loading-ov { position: absolute; background: rgba(208,212,218,.38); transition: background-color .3s ease; }  /* バーが伸びる間、全体を薄いグレーがからせる */
-  .skel-layer.reached .loading-ov { background: rgba(208,212,218,0); }  /* 右端に届いたら通常の配色へ（骨組みとくるくるは残す） */
+  .skel-layer .loading-ov { position: absolute; background: rgba(236,238,241,.6); transition: opacity .15s ease; }  /* バーが伸びる間、白っぽい半透明のグレーを重ねる */
+  .skel-layer.reached .loading-ov { opacity: 0; }  /* 右端に届いたらグレーとくるくるを消す */
+  .skel-layer :is(.appbar, .tabbar) { z-index: 10000; background: #fff; }  /* ヘッダーと下ナビはグレーより前に出し、色を変えない */
+  .skel-layer .spin-disc { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 3px 12px rgba(0,0,0,.2); }
+  .skel-layer .spin-disc .spinner { width: 36px; height: 36px; }
   .skel-layer .skel-home { visibility: hidden; }
   .skel-layer :is(.appbar, .tabbar, .hero, .demo-note) { visibility: visible; }
-  .skel-layer :is(.badge, .hero *, .grid .ico > *) { visibility: hidden; }
+  .skel-layer :is(.badge, .hero *, .grid .cell:not(.on) .ico > *) { visibility: hidden; }
+  .skel-layer .grid .cell.on { visibility: visible; }  /* バー到達後に先に見せるメニュー */
   .skel-layer .hero :is(.acct-name, .balance, .hero-stats) { position: relative; }
   .skel-layer .hero :is(.acct-name, .balance, .hero-stats)::before {
     content: ""; visibility: visible; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -81,12 +85,12 @@
   }
   .skel-layer .hero .balance::before { width: 210px; height: 30px; }
   .skel-layer .hero .hero-stats::before { width: 250px; }
-  .skel-layer .skel-home .grid .cell .ico { visibility: visible; background: var(--sk) !important; border-radius: 50% !important; }
-  .skel-layer .skel-home :is(.grid .lbl, .loan, .section h2, .debit-card, .pcard, .prod, .promo, .infocard) { visibility: visible; color: transparent; background: var(--sk); border-color: transparent; border-radius: 8px; }
+  .skel-layer .skel-home .grid .cell:not(.on) .ico { visibility: visible; background: var(--sk) !important; border-radius: 50% !important; }
+  .skel-layer .skel-home :is(.grid .cell:not(.on) .lbl, .loan, .section h2, .debit-card, .pcard, .prod, .promo, .infocard) { visibility: visible; color: transparent; background: var(--sk); border-color: transparent; border-radius: 8px; }
   .skel-layer .skel-home :is(.loan, .debit-card, .pcard, .prod, .promo, .infocard) > * { visibility: hidden; }
   .skel-layer .section h2 { width: max-content; }
   /* ヘッダー直下のプログレスバー：ホームと同じ紺色。左 0% → 右 100% に伸び、フェードが終わるまで 100% のまま残る */
-  .skel-layer .skel-progress { display: block; position: absolute; left: 0; right: 0; top: 100%; height: 4px; background: #eef1f4; overflow: hidden; z-index: 10000; }
+  .skel-layer .skel-progress { display: block; position: absolute; left: 0; right: 0; top: 100%; height: 2px; background: #eef1f4; overflow: hidden; z-index: 10000; }
   .skel-layer .skel-progress i { display: block; height: 100%; background: var(--navy); transform-origin: left; animation: skel-progress 2.5s linear both; }
   @keyframes skel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
@@ -1488,7 +1492,7 @@
   }
   // ▼▼ 黒画面5秒演出のON/OFFスイッチ。動画撮影時だけ true にする ▼▼
   var BLACK_OVERLAY = false;
-  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる（バーが伸びる2.5秒＋到達後2.5秒）→0.5秒フェード→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
+  // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる（バーが伸びる2.5秒）→メニュー上2段＋骨組み2.5秒→0.5秒フェード→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
   const DEMO_BLACK_LEVANTA = true;
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
@@ -1497,7 +1501,7 @@
     setTimeout(showBlackDemo, 1000);
   }
   // ホームの骨組み（スケルトン）＋中央のくるくる → 本物のホーム
-  // 全体グレー＋バーが右端に届くまで 2.5秒（CSS の skel-progress）→ 通常の配色に戻し、骨組みとくるくるのまま holdMs ミリ秒 → 0.5秒（CSS の .skel-layer）でフェード
+  // 本体だけグレー＋くるくる、バーが右端に届くまで 2.5秒（CSS の skel-progress）→ グレーとくるくるを消し、メニュー上2段だけ表示して holdMs ミリ秒 → 0.5秒（CSS の .skel-layer）でフェード
   function showHomeSkeleton(holdMs){
     var root = document.documentElement;
     root.classList.add('home-skel');
@@ -1509,6 +1513,7 @@
     var spin = document.getElementById('loading-ov').cloneNode(true);
     spin.removeAttribute('id');
     spin.classList.add('show');
+    spin.innerHTML = '<div class="spin-disc"><div class="spinner"></div></div>';   // 白い円の上にくるくる
     var layer = document.createElement('div');
     layer.className = 'skel-layer';
     layer.setAttribute('aria-hidden', 'true');
@@ -1519,7 +1524,8 @@
     function onReach(){
       if (reached) return;
       reached = true;
-      layer.classList.add('reached');          // グレーがかりを外して通常の配色に戻す（骨組みのまま）
+      layer.classList.add('reached');          // グレーとくるくるを消して通常の配色に戻す
+      home.querySelectorAll('.grid .cell:nth-child(-n+8)').forEach(function(c){ c.classList.add('on'); });   // メニュー上2段だけ先に表示（残高などは骨組みのまま）
       setTimeout(function(){
         root.classList.add('skel-fade');       // 骨組みの層を薄くしていく
         root.classList.remove('home-skel');    // 下にある本物のホームを描画する
