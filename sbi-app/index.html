@@ -79,6 +79,11 @@
   html.home-skel #screen-home .hero .hero-stats::before { width: 250px; }
   html.home-skel #screen-home .grid .cell:nth-child(-n+8) .ico { visibility: visible; background: var(--sk) !important; border-radius: 50% !important; }
   html.home-skel #screen-home .grid .ico > * { visibility: hidden; }
+  /* ヘッダー直下のプログレスバー：骨組みの表示中だけ出て、左 0% → 右 100% に伸びる（時間は showHomeSkeleton が --skel-ms で渡す） */
+  .skel-progress { display: none; }
+  html.home-skel .skel-progress { display: block; position: absolute; left: 0; right: 0; top: 100%; height: 4px; background: #dbe3ec; overflow: hidden; z-index: 1; }
+  html.home-skel .skel-progress i { display: block; height: 100%; background: #2f8be8; transform-origin: left; animation: skel-progress var(--skel-ms, 2400ms) linear both; }
+  @keyframes skel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes sbi-spin { to { transform: rotate(360deg); } }
   #m-listwrap { overflow-x: hidden; }
   @keyframes m-slide-r { from { transform: translateX(64px); opacity:.15; } to { transform: translateX(0); opacity:1; } }
@@ -506,6 +511,7 @@
       </div>
     </div>
     <div class="title">Business</div>
+    <div class="skel-progress" aria-hidden="true"><i></i></div>
     <div class="help">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r="1.1" fill="#1f3a5f" stroke="none"/></svg>
     </div>
@@ -1489,10 +1495,15 @@
   function showHomeSkeleton(ms){
     var root = document.documentElement;
     var ov = document.getElementById('loading-ov');
+    root.style.setProperty('--skel-ms', (ms - 100) + 'ms');   // バーは切り替えの 0.1 秒前に 100% へ届かせる
     root.classList.add('home-skel');
     showScreen('screen-home');
     ov.classList.add('show');
-    setTimeout(function(){
+    // 描画の開始が遅れた端末でも、バーが 100% に届いてから切り替える（待つのは最大 1 秒まで）
+    var barDone = false, waited = 0;
+    document.querySelector('.skel-progress i').addEventListener('animationend', function(){ barDone = true; }, { once: true });
+    setTimeout(function finish(){
+      if (!barDone && waited < 1000) { waited += 20; setTimeout(finish, 20); return; }
       ov.classList.remove('show');
       root.classList.remove('home-skel', 'demo-lock');
     }, ms);
