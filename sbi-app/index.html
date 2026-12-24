@@ -715,7 +715,7 @@
     <div class="demo-note">デモ画面・架空のデータです（実在の口座ではありません）</div>
     <div class="infocard">
       <div class="inforow"><span class="k">銀行名</span><span class="v" id="info-bank">ヴェルディア銀行</span></div>
-      <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v">9999（架空）</span></div>
+      <div class="inforow"><span class="k">金融機関コード（銀行コード）</span><span class="v"><span id="info-bankcode">9999</span>（架空）</span></div>
       <div class="inforow"><span class="k">支店番号-口座番号</span><span class="v" id="info-accountNo">001-1000711</span></div>
       <div class="inforow"><span class="k">漢字氏名</span><span class="v" id="info-name">株式会社アークラボ</span></div>
       <div class="inforow"><span class="k">カナ氏名</span><span class="v" id="info-kana">カ）ア-クラボ</span></div>
@@ -1352,8 +1352,8 @@
   (function(){
     var info = _account.info;
     var e;
-    e = document.getElementById('acct-branch');    if (e) e.textContent = '（001）' + String(info.accountNo).split('-').pop();   // 支店は架空の名前・番号で表示
-    e = document.getElementById('info-accountNo'); if (e) e.textContent = '001-' + String(info.accountNo).split('-').pop();
+    e = document.getElementById('acct-branch');    if (e) e.textContent = '（' + (info.branchNo || '001') + '）' + String(info.accountNo).split('-').pop();   // 支店は架空の名前・番号で表示
+    e = document.getElementById('info-accountNo'); if (e) e.textContent = (info.branchNo || '001') + '-' + String(info.accountNo).split('-').pop();
     e = document.getElementById('info-name');      if (e) e.textContent = info.name;
     e = document.getElementById('info-kana');      if (e) e.textContent = info.kana;
     e = document.getElementById('info-balance');

@@ -40,10 +40,11 @@
 
   // ---- 口座の状態 ----
   var user = null, base = null, homeBase = null, bankBase = null;   // 元データ
+  var CODE0 = { bank: '9999', branch: '001' };   // 銀行コード・支店番号の初期値
   var saved = null, draft = null, preview = false;
-  function empty() { return { rev: 0, info: null, bank: null, home: null, months: {}, baseSig: '', savedAt: '' }; }
-  function isEdited(d) { return !!(d.info || d.bank || d.home || Object.keys(d.months).length); }
-  function body(d) { return JSON.stringify([d.info, d.bank, d.home, Object.keys(d.months).sort(byYm).map(function (k) { return [k, d.months[k]]; })]); }
+  function empty() { return { rev: 0, info: null, bank: null, code: null, home: null, months: {}, baseSig: '', savedAt: '' }; }
+  function isEdited(d) { return !!(d.info || d.bank || d.code || d.home || Object.keys(d.months).length); }
+  function body(d) { return JSON.stringify([d.info, d.bank, d.home, Object.keys(d.months).sort(byYm).map(function (k) { return [k, d.months[k]]; })].concat(d.code ? [d.code] : [])); }
   function dirty() { return !!draft && body(draft) !== body(saved); }
   // 内容の指紋（版や保存日時は含まない）。項目の並び順をそろえてから計算する
   function sig(d) { var s = body(shape(d) || d); return s.length + '-' + hash(s) + '-' + hash(s.split('').reverse().join('') + '#'); }
@@ -94,10 +95,11 @@
     return r;
   }
 
-  // 保存済みのデータを読む。銀行名・支店名が検査に通らないときは、その部分だけ使わない
+  // 保存済みのデータを読む。銀行名・支店名が検査に通らないときは、その部分だけ使わない（番号も同じ）
   function load() {
     var d = shape(read(SAVE + user)) || empty();
     if (d.bank && BankCheck.check(d.bank)) d.bank = null;
+    if (d.code && BankCheck.code(d.code)) d.code = null;
     return d;
   }
   // 画面に出す口座データ（元データ＋保存した変更。プレビュー中は下書き）
@@ -118,9 +120,11 @@
     var bk = d.bank || bankBase;
     $('info-bank').textContent = bk.name;
     document.querySelector('[data-branch]').textContent = bk.branch;
+    $('info-bankcode').textContent = (d.code || CODE0).bank;
     if (!isEdited(d)) return account;      // 未編集なら元データをそのまま使う
     var out = { info: Object.assign({}, account.info), months: Object.assign({}, account.months) };
     if (d.info) { out.info.name = d.info.name; out.info.kana = d.info.kana; out.info.accountNo = '001-' + d.info.no; }
+    if (d.code) out.info.branchNo = d.code.branch;
     if (Object.keys(d.months).length) {
       var L = flat(d), rows = rowsOf(recalc(L, opening(L))), ks, i, k;
       ks = Object.keys(account.months).concat(Object.keys(rows)).map(ymOf);
@@ -145,6 +149,10 @@
     if (d.bank) {
       if (typeof d.bank.name !== 'string' || typeof d.bank.branch !== 'string') return null;
       o.bank = { name: d.bank.name, branch: d.bank.branch };
+    }
+    if (d.code) {
+      if (typeof d.code.bank !== 'string' || typeof d.code.branch !== 'string') return null;
+      o.code = { bank: d.code.bank, branch: d.code.branch };
     }
     if (d.home) {
       o.home = {};
@@ -185,6 +193,7 @@
   function reject(d) {
     var b = baseInfo(), L = flat(d), cnt = {}, i, k, w, own = d.bank ? d.bank.name : '';
     if (d.bank && (w = BankCheck.check(d.bank))) return w;
+    if (d.code && (w = BankCheck.code(d.code))) return w;
     if (d.info) for (i = 0; i < 2; i++) {
       k = ['name', 'kana'][i]; w = d.info[k] !== b[k] && BankCheck.text(d.info[k], own);
       if (w) return '名義に実在する金融機関名（' + w + '）が含まれるため登録できません';
@@ -268,7 +277,7 @@
   }
   var core = {
     user: function () { return user; }, saved: load, isEdited: isEdited, sig: sig, accept: accept, editing: editing, applyRemote: applyRemote, backup: backup, toDraft: toDraft, msg: msg,
-    pack: function (d) { return JSON.stringify(shape(d) || d); },
+    pack: function (d) { d = clone(shape(d) || d); if (!d.code) delete d.code; return JSON.stringify(d); },
     summary: function (d) { var L = flat(d); return { count: L.length, balance: yen(L.length ? L[L.length - 1].bal : 0), bank: (d.bank || bankBase).name }; }
   };
 
@@ -334,11 +343,13 @@
 
   // ---- 口座・ホーム ----
   function vAccount() {
-    var i = draft.info || baseInfo(), bk = draft.bank || bankBase, h = Object.assign({}, homeBase, draft.home || {}), L = flat(draft);
+    var i = draft.info || baseInfo(), bk = draft.bank || bankBase, co = draft.code || CODE0, h = Object.assign({}, homeBase, draft.home || {}), L = flat(draft);
     var bal = L.length ? L[L.length - 1].bal : 0;
     $('adm-body').innerHTML = '<div class="adm-sec"><h3>銀行名・支店名（架空のものだけ）</h3>'
       + input('a-bank', '銀行名', bk.name, 'maxlength="20"') + input('a-branch', '支店名', bk.branch, 'maxlength="14"')
-      + '<button class="adm-btn" id="a-bankset">銀行名・支店名を下書きに入れる</button><p>実在する金融機関の名前と、よく似た名前は登録できません。銀行コード（9999）と支店番号（001）は架空の番号で固定です。</p></div>'
+      + '<button class="adm-btn" id="a-bankset">銀行名・支店名を下書きに入れる</button><p>実在する金融機関の名前と、よく似た名前は登録できません。</p></div>'
+      + '<div class="adm-sec"><h3>銀行コード・支店番号（デモ専用）</h3><div class="adm-two">' + input('a-bcode', '銀行コード', co.bank, 'maxlength="4"') + input('a-brno', '支店番号（数字3ケタ）', co.branch, 'maxlength="3" inputmode="numeric"') + '</div>'
+      + '<button class="adm-btn" id="a-codeset">番号を下書きに入れる</button><p>銀行コードは、実在する金融機関と重ならない 9990〜9999 か D000〜D999 だけ登録できます。表示には必ず「（架空）」が付きます。初期値は 9999 と 001 です。</p></div>'
       + '<div class="adm-sec"><h3>口座情報</h3>'
       + input('a-name', '名義', i.name, 'maxlength="40"') + input('a-kana', 'カナ', i.kana, 'maxlength="40"') + input('a-no', '口座番号（数字7ケタ）', i.no, 'maxlength="7" inputmode="numeric"')
       + '<button class="adm-btn" id="a-info">口座情報を下書きに入れる</button></div>'
@@ -350,6 +361,11 @@
       var n = { name: $('a-bank').value.trim(), branch: $('a-branch').value.trim() }, d = clone(draft);
       d.bank = JSON.stringify(n) === JSON.stringify(bankBase) ? null : n;
       done(setDraft(d), '銀行名・支店名を下書きに入れました');
+    };
+    $('a-codeset').onclick = function () {
+      var n = { bank: digits($('a-bcode').value).toUpperCase(), branch: digits($('a-brno').value) }, d = clone(draft);
+      d.code = n.bank === CODE0.bank && n.branch === CODE0.branch ? null : n;
+      done(setDraft(d), '銀行コード・支店番号を下書きに入れました');
     };
     $('a-info').onclick = function () {
       var n = { name: $('a-name').value.trim(), kana: $('a-kana').value.trim(), no: digits($('a-no').value) }, d = clone(draft);
@@ -445,7 +461,7 @@
     var L = flat(draft), S = flat(saved), a = S.length ? S[S.length - 1].bal : 0, b = L.length ? L[L.length - 1].bal : 0;
     $('adm-body').innerHTML = '<div class="adm-sec"><h3>下書きと保存済みの違い</h3>' + (dirty()
       ? '<div class="adm-row">現在残高<div class="b"><span>' + yen(a) + '円 → ' + yen(b) + '円</span></div></div><div class="adm-row">取引の件数<div class="b"><span>' + S.length + '件 → ' + L.length + '件</span></div></div>'
-        + '<div class="adm-row">銀行名・口座情報・ホームの表示<div class="b"><span>' + (JSON.stringify([draft.info, draft.bank, draft.home]) === JSON.stringify([saved.info, saved.bank, saved.home]) ? '変更なし' : '変更あり') + '</span></div></div>'
+        + '<div class="adm-row">銀行名・番号・口座情報・ホームの表示<div class="b"><span>' + (JSON.stringify([draft.info, draft.bank, draft.code, draft.home]) === JSON.stringify([saved.info, saved.bank, saved.code, saved.home]) ? '変更なし' : '変更あり') + '</span></div></div>'
         + '<button class="adm-btn" id="p-go">ホームと明細で見る</button>'
       : '<p>未保存の下書きはありません。</p>') + '<p>プレビュー中も、デモ表記は常に表示されます。</p></div>';
     if ($('p-go')) $('p-go').onclick = startPreview;

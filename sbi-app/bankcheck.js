@@ -87,5 +87,11 @@
     if ((w = branch(b.branch, b.name))) return '支店名「' + b.branch + '」に、実在する金融機関の名前（' + w + '）と同じか、よく似た語が含まれるため登録できません';
     return '';
   }
-  root.BankCheck = { check: check, issuer: issuer, branch: branch, text: text };
+  // 銀行コード・支店番号。銀行コードは実在するもの（数字4ケタで、公開一覧では最大9900）と重ならない範囲だけ。だめなら理由を返す
+  function code(c) {
+    if (!c || typeof c.bank !== 'string' || !/^(999\d|D\d{3})$/.test(c.bank)) return '銀行コードは、デモ専用の番号（9990〜9999 または D000〜D999）で入力してください。ほかの番号は実在する金融機関と重なるおそれがあるため登録できません';
+    if (typeof c.branch !== 'string' || !/^\d{3}$/.test(c.branch)) return '支店番号は数字3ケタで入力してください';
+    return '';
+  }
+  root.BankCheck = { check: check, code: code, issuer: issuer, branch: branch, text: text };
 })(typeof window !== 'undefined' ? window : globalThis);
