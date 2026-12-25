@@ -338,6 +338,28 @@ const MAILS = [
       },
     ],
   },
+  // メールなしの連絡先。thread にメールを足すと通常のスレッド表示になる（subject・snippet・date も入れる）
+  {
+    id: 'm12', name: '山下 明人', email: 'yamashita@lion-heart.co.jp',
+    subject: '', snippet: '',
+    date: '', unread: false, starred: false,
+    contact: { company: '株式会社ライオンハート', address: '〒102-0076 東京都千代田区五番町2-13', tel: '03-6384-1873' },
+    thread: [],
+  },
+  {
+    id: 'm13', name: '佐々木 翔太', email: 'sasaki850327@gmail.com',
+    subject: '', snippet: '',
+    date: '', unread: false, starred: false,
+    contact: { company: '有限会社ヨーメイ・コーポレーション', address: '〒160-0022 東京都新宿区新宿5丁目17-17 渡菱ビル5階', tel: '03-6380-2064' },
+    thread: [],
+  },
+  {
+    id: 'm14', name: '伊藤 大樹', email: 'itodaiki@rushieseed.com',
+    subject: '', snippet: '',
+    date: '', unread: false, starred: false,
+    contact: { company: '株式会社ルシエシード', address: '〒150-0021 東京都渋谷区恵比寿西1丁目32-16 山本ビル', tel: '03-5728-4642' },
+    thread: [],
+  },
 ];
 
 function initial(name) {
@@ -351,6 +373,9 @@ const AVATAR_LABEL_OVERRIDES = {
   '山本 さくら': '山本',
   '鈴木 大輔': '鈴木',
   '高橋 真理子': '高橋',
+  '山下 明人': '山下',
+  '佐々木 翔太': '佐々木',
+  '伊藤 大樹': '伊藤',
 };
 
 function avatarLabel(name) {
@@ -448,6 +473,33 @@ function renderPdfThumbnails(area) {
   });
 }
 
+function isContactOnly(mail) {
+  return Boolean(mail.contact) && mail.thread.length === 0;
+}
+
+function renderContactCard(mail) {
+  const label = avatarLabel(mail.name);
+  return `
+    <div class="thread-card expanded">
+      <div class="detail-meta-row">
+        <div class="detail-avatar" style="background:${colorFor(mail.name)};${label.length > 1 ? 'font-size:11px;' : ''}">${label}</div>
+        <div class="detail-sender-info">
+          <div class="detail-sender-name">${mail.name}</div>
+          <div class="detail-to-line"><span>${mail.email}</span></div>
+        </div>
+      </div>
+      <div class="detail-body-text">${[
+        mail.contact.company,
+        mail.name,
+        '',
+        mail.contact.address,
+        `TEL：${mail.contact.tel}`,
+        `MAIL：${mail.email}`,
+      ].join('\n')}</div>
+    </div>
+  `;
+}
+
 function renderList() {
   const list = document.getElementById('mail-list');
   list.innerHTML = MAILS.map((m) => `
@@ -458,7 +510,7 @@ function renderList() {
           <span class="mail-sender">${m.name}</span>
           <span class="mail-date">${m.date}</span>
         </div>
-        <div class="mail-subject-line"><span class="subj">${m.subject}</span> <span class="mail-snippet">- ${m.snippet}</span></div>
+        <div class="mail-subject-line">${isContactOnly(m) ? `<span class="mail-snippet">${m.contact.company}</span>` : `<span class="subj">${m.subject}</span> <span class="mail-snippet">- ${m.snippet}</span>`}</div>
       </div>
       <button class="star-btn" data-star="${m.id}">${starSVG(m.starred)}</button>
     </div>
@@ -546,7 +598,7 @@ function renderDetailBody(mail) {
 
   const subjectRowHTML = `
     <div class="detail-subject-block">
-      <span class="detail-subject-text">${mail.subject}</span>
+      <span class="detail-subject-text">${isContactOnly(mail) ? mail.contact.company : mail.subject}</span>
       <span class="inbox-badge">受信トレイ</span>
       <button class="detail-title-star" data-star="${mail.id}">${starSVG(mail.starred)}</button>
     </div>
@@ -569,7 +621,9 @@ function renderDetailBody(mail) {
     </div>
   `;
 
-  area.innerHTML = `${subjectRowHTML}${summaryCardHTML}${cardsHTML}`;
+  area.innerHTML = isContactOnly(mail)
+    ? `${subjectRowHTML}${renderContactCard(mail)}`
+    : `${subjectRowHTML}${summaryCardHTML}${cardsHTML}`;
 
   bindToPanelToggles(area);
   bindThreadCardToggles(area, mail);
