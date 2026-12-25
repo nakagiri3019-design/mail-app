@@ -1,6 +1,6 @@
 // 黒崎版 専用キャッシュ。ルート版 / 他の版とは独立させること。
 const CACHE_PREFIX = 'mail-kurosaki-cache-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
