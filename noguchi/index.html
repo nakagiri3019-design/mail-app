@@ -448,6 +448,12 @@ function formatDatetime(dt) {
   return `${m[1]}(${wd}) ${ampm}${h12}:${min}`;
 }
 
+// 差出人名の横の日付。中桐版と同じく「12月25日」の形にし、時刻は出さない（datetime に年月日がなければ date のまま）
+function headerDate(msg) {
+  const m = String(msg.datetime || '').match(/\d{4}年(\d+)月(\d+)日/);
+  return m ? parseInt(m[1], 10) + '月' + parseInt(m[2], 10) + '日' : (msg.date || '');
+}
+
 function renderToPanel(uid, from, fromEmail, toName, toEmail, datetime) {
   return `
     <div class="sender-detail-panel" data-to-panel="${uid}">
@@ -610,7 +616,7 @@ function renderThreadCard(mail, msg, idx, expanded) {
         <div class="detail-avatar" style="background:${colorFor(msg.from)};${avatarLabel(msg.from).length > 1 ? 'font-size:11px;' : ''}">${avatarLabel(msg.from)}</div>
         <div class="thread-card-collapsed-info">
           <span class="thread-card-name">${msg.from}</span>
-          <span class="thread-card-date">${msg.date}</span>
+          <span class="thread-card-date">${headerDate(msg)}</span>
           <div class="thread-card-preview">${previewText(msg.body)}</div>
         </div>
       </div>
@@ -623,7 +629,7 @@ function renderThreadCard(mail, msg, idx, expanded) {
       <div class="detail-meta-row" data-card-toggle="${idx}">
         <div class="detail-avatar" style="background:${colorFor(msg.from)};${avatarLabel(msg.from).length > 1 ? 'font-size:11px;' : ''}">${avatarLabel(msg.from)}</div>
         <div class="detail-sender-info">
-          <div class="detail-sender-name">${msg.from} <span class="thread-date-inline">${msg.date}</span></div>
+          <div class="detail-sender-name">${msg.from} <span class="thread-date-inline">${headerDate(msg)}</span></div>
           ${renderToLine(uid)}
         </div>
         ${renderSenderCardIcons()}
