@@ -1533,6 +1533,8 @@
   var BLACK_OVERLAY = false;
   // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる（バーが伸びる2.5秒）→メニュー上2段＋骨組み2.5秒→0.5秒フェード→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
   const DEMO_BLACK_LEVANTA = false;
+  // ?user=levanta だけ、暗証番号の入力後に 骨組み＋くるくる＋バー → ホーム を表示する（黒画面なし）。false にすると他の口座と同じ読み込み表示に戻る
+  const HOME_SKEL_LEVANTA = true;
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
     document.documentElement.classList.add('demo-lock');
@@ -1660,7 +1662,13 @@
           setTimeout(function(){ showScreen('screen-home'); ov.classList.remove('show'); }, 5000);
         }, 250);
       } else {
-        setTimeout(function(){ pin=''; updateDots(); transitionTo('screen-home', 1100); }, 250);
+        setTimeout(function(){
+          pin=''; updateDots();
+          if (HOME_SKEL_LEVANTA && _accountReady && new URLSearchParams(location.search).get('user') === 'levanta') {
+            document.documentElement.classList.add('demo-lock');   // 演出が終わると showHomeSkeleton が外す
+            showHomeSkeleton(2500);
+          } else transitionTo('screen-home', 1100);
+        }, 250);
       }
     }
   }
