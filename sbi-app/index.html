@@ -1668,7 +1668,7 @@
 
   // launch at auth screen
 
-  fetch('./accounts.json')
+  fetch('./accounts.json', { cache: 'no-cache' })
     .then(function(r){ return r.json(); })
     .then(function(list){
       list.forEach(function(a){
