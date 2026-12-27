@@ -1532,7 +1532,7 @@
   // ▼▼ 黒画面5秒演出のON/OFFスイッチ。動画撮影時だけ true にする ▼▼
   var BLACK_OVERLAY = false;
   // ▼▼ 一時デモ用：?user=levanta だけ、起動時に 認証画面1秒→黒画面5秒→骨組み＋くるくる（バーが伸びる2.5秒）→メニュー上2段＋骨組み2.5秒→0.5秒フェード→ホーム を自動で表示する。false にすると元の認証画面に戻る ▼▼
-  const DEMO_BLACK_LEVANTA = true;
+  const DEMO_BLACK_LEVANTA = false;
   var _accountReady = false;   // 口座データの反映が済んだか（済む前にホームを見せないため）
   function startBlackDemo(){
     document.documentElement.classList.add('demo-lock');
