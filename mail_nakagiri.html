@@ -495,8 +495,8 @@ const MAILS = [
   {
     id: 'm12', name: '武田直弥', email: 'takeda@yelljapan.co.jp', avatarLetter: '武田',
     subject: '預り在庫報告および発注書送付の件',
-    snippet: 'エールジャパン株式会社 武田様 いつもお世話になっております。 株式会社アークラボの中桐です。 前回のご請求以降にいただいたご注文分（PO-20261124-21、PO-20261201-22、PO-20261208-23、PO-20261215-24）の請求書をお送りいたします。...',
-    date: '12月17日', unread: false, starred: false,
+    snippet: '株式会社アークラボ 中桐様 いつもお世話になっております。 エールジャパン株式会社の武田です。 ご連絡ありがとうございます。 請求書の内容、問題ございません。 お支払期限の1月20日までにお手続きいたします。...',
+    date: '12月28日', unread: true, starred: false,
     thread: [
       {
         from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com',
@@ -909,6 +909,16 @@ const MAILS = [
         attachments: [
           { name: '請求書_エールジャパン_20261217.pdf', meta: '請求書 ¥998,360', url: './attachments/nakagiri/請求書_エールジャパン_20261217.pdf' },
         ],
+      },
+      {
+        from: '中桐由美子', fromEmail: 'yumiyumi3019@gmail.com', to: '武田直弥', toEmail: 'takeda@yelljapan.co.jp', date: '12月28日', datetime: '2026年12月28日(月) 11:41',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: 'エールジャパン株式会社<br>武田様<br><br>いつもお世話になっております。<br>株式会社アークラボの中桐です。<br><br>12月17日にお送りいたしました請求書（20261217-1）につきまして、内容に問題はございませんでしょうか。<br>年末のお忙しいところ恐れ入りますが、ご確認いただけますと幸いです。<br><br>よろしくお願いいたします。<br><br>株式会社アークラボ<br>中桐由美子',
+      },
+      {
+        from: '武田直弥', fromEmail: 'takeda@yelljapan.co.jp', to: '中桐由美子', toEmail: 'yumiyumi3019@gmail.com', date: '12月28日', datetime: '2026年12月28日(月) 午後12:28',
+        subject: 'Re: 預り在庫報告および発注書送付の件',
+        body: '株式会社アークラボ<br>中桐様<br><br>いつもお世話になっております。<br>エールジャパン株式会社の武田です。<br><br>ご連絡ありがとうございます。<br>請求書の内容、問題ございません。<br>お支払期限の1月20日までにお手続きいたします。<br><br>本年も大変お世話になりました。<br>来年もどうぞよろしくお願いいたします。<br><br>エールジャパン株式会社<br>武田　直弥',
       },
     ],
   },
