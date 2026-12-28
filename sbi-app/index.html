@@ -1691,7 +1691,7 @@
         ['jan','feb','mar','apr','may'].forEach(function(k){ if (a[k]) _mo[k] = a[k]; });
         // 2027年以降の月ブロック（キーは y2027m01 の形）
         Object.keys(a).forEach(function(k){ if (/^y20\d\dm\d\d$/.test(k)) _mo[k] = a[k]; });
-        ACCOUNTS[a.id] = { info: a.info, months: _mo };
+        ACCOUNTS[a.id] = { info: a.info, months: _mo, pub: a.pub };   // pub は管理画面の「公開版に反映」で入る
       });
       initPage();
       _accountReady = true;
@@ -1721,9 +1721,9 @@
     : 'https://meisai-pdf-server.onrender.com';
 
   async function downloadPDF() {
-    // 公開版の全口座と、管理画面で編集した口座は、独自デザインのPDF（statement.js）を使う。
-    // 下のサーバー版は、手元（localhost）で未編集の口座を開いたときだけ
-    if (!_isLocalHost || _isEdited()) { Statement.open(); return; }
+    // 手元（localhost）は、変更前の明細PDF（テンプレート＋MS明朝）に戻す。デモ表記と透かしはサーバー側で入れる。
+    // 公開版だけ、独自デザインのPDF（statement.js）を使う。
+    if (!_isLocalHost) { Statement.open(); return; }
     const btn = document.getElementById('btn-pdf-dl');
     const original = btn ? btn.textContent : '';
     try {
